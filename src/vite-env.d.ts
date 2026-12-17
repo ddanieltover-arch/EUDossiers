@@ -1,9 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_TAWK_PROPERTY_ID?: string;
-  readonly VITE_TAWK_WIDGET_ID?: string;
-  readonly VITE_TAWK_MOBILE_OFFSET_Y?: string;
+  readonly VITE_SMARTSUPP_KEY?: string;
+  readonly VITE_SMARTSUPP_MOBILE_OFFSET_Y?: string;
 }
 
 interface ImportMeta {
@@ -11,17 +10,14 @@ interface ImportMeta {
 }
 
 interface Window {
-  Tawk_API?: {
-    toggle?: () => void;
-    maximize?: () => void;
-    minimize?: () => void;
-    showWidget?: () => void;
-    hideWidget?: () => void;
-    customStyle?: any;
-    onLoad?: () => void;
-    onBeforeLoad?: () => void;
+  _smartsupp?: {
+    key?: string;
+    offsetY?: number;
+    offsetX?: number;
     [key: string]: any;
   };
-  Tawk_LoadStart?: Date;
+  smartsupp?: ((...args: any[]) => void) & {
+    _?: any[];
+  };
 }
 

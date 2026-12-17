@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, Clock, Phone, Send, CheckCircle, Globe, ExternalLink, BookOpen, Compass, MessageSquare } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SITE_NAME, CONTACT_EMAIL, PRIVACY_EMAIL, ADDRESS_LINE, DOMAIN, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_URL } from '../brand';
-import { openTawkChat, isTawkConfigured } from '../components/TawkWidget';
+import { openSmartsuppChat, isSmartsuppConfigured } from '../components/SmartsuppWidget';
 import { useSeoMeta } from '../utils/seo';
 
 const ContactPage: React.FC = () => {
@@ -96,10 +96,10 @@ const ContactPage: React.FC = () => {
                     </svg>
                     WhatsApp
                   </a>
-                  {isTawkConfigured && (
+                  {isSmartsuppConfigured && (
                     <button
                       type="button"
-                      onClick={openTawkChat}
+                      onClick={openSmartsuppChat}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/25 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
