@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '../brand';
+import { WHATSAPP_URL } from '../brand';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -51,11 +51,11 @@ export const FloatingActions: React.FC = () => {
         rel="noopener noreferrer"
         className="group relative w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/35 hover:bg-[#1ebe57] hover:scale-105 transition-all flex items-center justify-center"
         aria-label={t('floating.whatsapp', { defaultValue: 'Chat on WhatsApp' })}
-        title={`${t('floating.whatsapp', { defaultValue: 'Chat on WhatsApp' })} · ${CONTACT_PHONE_DISPLAY}`}
+        title={t('floating.whatsapp', { defaultValue: 'Chat on WhatsApp' })}
       >
         <WhatsAppIcon className="w-6 h-6" />
         <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-lg bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] border border-[var(--color-border)] px-2.5 py-1.5 text-[11px] font-semibold opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-md">
-          {CONTACT_PHONE_DISPLAY}
+          {t('floating.whatsapp', { defaultValue: 'Chat on WhatsApp' })}
         </span>
       </a>
     </div>

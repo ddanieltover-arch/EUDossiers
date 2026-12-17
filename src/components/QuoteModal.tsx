@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Mail, Send, CheckCircle2, ShieldCheck, Clock, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../context/StoreContext';
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_DIGITS } from '../brand';
+import { WHATSAPP_DIGITS } from '../brand';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -64,7 +64,7 @@ export const QuoteModal: React.FC = () => {
     ].filter(Boolean);
 
     const message = lines.join('\n');
-    return `https://wa.me/${CONTACT_PHONE_DIGITS}?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -232,7 +232,7 @@ export const QuoteModal: React.FC = () => {
                       <span>Instant Quote via WhatsApp</span>
                     </div>
                     <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                      Connect directly with our dossier advisers on WhatsApp ({CONTACT_PHONE_DISPLAY}) for instant availability and formal pricing.
+                      Connect directly with our dossier advisers on WhatsApp for instant availability and formal pricing.
                     </p>
                   </div>
                 </div>
