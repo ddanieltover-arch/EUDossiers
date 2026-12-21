@@ -114,8 +114,8 @@ export const Navbar: React.FC = () => {
                   to="/deals"
                   className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     isDeals
-                      ? 'bg-amber-600 text-white shadow-sm'
-                      : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25'
+                      ? 'bg-[#92400e] text-white shadow-sm'
+                      : 'bg-[#b45309] text-white hover:bg-[#92400e] shadow-xs'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
