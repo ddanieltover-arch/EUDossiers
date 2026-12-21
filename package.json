@@ -20,6 +20,8 @@
     "blog:check": "tsx scripts/test-auto-blog.ts",
     "blog:unpublish": "tsx scripts/blog/publish.ts",
     "prices:preview": "tsx scripts/prices/cut-engine.ts",
+    "prices:apply": "tsx scripts/prices/cut-engine.ts --apply",
+    "prices:rollback": "tsx scripts/prices/cut-engine.ts",
     "prices:check": "tsx scripts/test-price-cut.ts"
   },
   "dependencies": {

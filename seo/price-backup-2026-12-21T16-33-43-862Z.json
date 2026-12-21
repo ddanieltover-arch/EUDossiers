@@ -1,0 +1,170 @@
+[
+  {
+    "id": "doc-001",
+    "sku": "BG-DRV-001",
+    "priceEUR": 371.93,
+    "originalPriceEUR": 391.5
+  },
+  {
+    "id": "doc-002",
+    "sku": "AT-DRV-002",
+    "priceEUR": 404.99,
+    "originalPriceEUR": 426.3
+  },
+  {
+    "id": "doc-003",
+    "sku": "US-DRV-003",
+    "priceEUR": 429.78,
+    "originalPriceEUR": 452.4
+  },
+  {
+    "id": "doc-004",
+    "sku": "BE-IDC-004",
+    "priceEUR": 308.66,
+    "originalPriceEUR": 324.9
+  },
+  {
+    "id": "doc-005",
+    "sku": "DK-DRV-005",
+    "priceEUR": 388.08,
+    "originalPriceEUR": 408.5
+  },
+  {
+    "id": "doc-006",
+    "sku": "EU-DRV-006",
+    "priceEUR": 446.74,
+    "originalPriceEUR": 470.25
+  },
+  {
+    "id": "doc-007",
+    "sku": "HU-DRV-007",
+    "priceEUR": 357.39,
+    "originalPriceEUR": 376.2
+  },
+  {
+    "id": "doc-008",
+    "sku": "IT-IDC-008",
+    "priceEUR": 314.93,
+    "originalPriceEUR": 331.5
+  },
+  {
+    "id": "doc-009",
+    "sku": "NL-IDC-009",
+    "priceEUR": 342.76,
+    "originalPriceEUR": 360.8
+  },
+  {
+    "id": "doc-010",
+    "sku": "IT-RES-010",
+    "priceEUR": 531.05,
+    "originalPriceEUR": 559
+  },
+  {
+    "id": "doc-011",
+    "sku": "SE-RES-011",
+    "priceEUR": 574.94,
+    "originalPriceEUR": 605.2
+  },
+  {
+    "id": "doc-012",
+    "sku": "EU-PAS-012",
+    "priceEUR": 710.6,
+    "originalPriceEUR": 748
+  },
+  {
+    "id": "doc-013",
+    "sku": "US-PAS-013",
+    "priceEUR": 722.9,
+    "originalPriceEUR": 760.95
+  },
+  {
+    "id": "doc-014",
+    "sku": "NL-PAS-014",
+    "priceEUR": 673.84,
+    "originalPriceEUR": 709.3
+  },
+  {
+    "id": "doc-015",
+    "sku": "UK-PAS-015",
+    "priceEUR": 656.69,
+    "originalPriceEUR": 691.25
+  },
+  {
+    "id": "doc-016",
+    "sku": "CA-PAS-016",
+    "priceEUR": 686,
+    "originalPriceEUR": 722.1
+  },
+  {
+    "id": "doc-017",
+    "sku": "EU-VIS-017",
+    "priceEUR": 292.6,
+    "originalPriceEUR": 308
+  },
+  {
+    "id": "doc-018",
+    "sku": "FR-DRV-018",
+    "priceEUR": 399,
+    "originalPriceEUR": 420
+  },
+  {
+    "id": "doc-019",
+    "sku": "DE-DRV-019",
+    "priceEUR": 414.25,
+    "originalPriceEUR": 436.05
+  },
+  {
+    "id": "doc-020",
+    "sku": "ES-DRV-020",
+    "priceEUR": 386.53,
+    "originalPriceEUR": 406.88
+  },
+  {
+    "id": "doc-021",
+    "sku": "FR-PAS-021",
+    "priceEUR": 706.23,
+    "originalPriceEUR": 743.4
+  },
+  {
+    "id": "doc-022",
+    "sku": "ES-PAS-022",
+    "priceEUR": 669.47,
+    "originalPriceEUR": 704.7
+  },
+  {
+    "id": "doc-023",
+    "sku": "FR-IDC-023",
+    "priceEUR": 330.22,
+    "originalPriceEUR": 347.6
+  },
+  {
+    "id": "doc-024",
+    "sku": "ES-IDC-024",
+    "priceEUR": 327.35,
+    "originalPriceEUR": 344.58
+  },
+  {
+    "id": "doc-025",
+    "sku": "FR-RES-025",
+    "priceEUR": 539.22,
+    "originalPriceEUR": 567.6
+  },
+  {
+    "id": "doc-026",
+    "sku": "DE-RES-026",
+    "priceEUR": 576.84,
+    "originalPriceEUR": 607.2
+  },
+  {
+    "id": "doc-027",
+    "sku": "CH-PAS-027",
+    "priceEUR": 752.47,
+    "originalPriceEUR": 792.08
+  },
+  {
+    "id": "doc-028",
+    "sku": "EU-BNK-028",
+    "priceEUR": 243.82,
+    "originalPriceEUR": 256.65
+  }
+]

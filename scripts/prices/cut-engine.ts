@@ -295,14 +295,96 @@ export function rollbackPriceCutData(
 
 if (process.argv[1]?.endsWith('cut-engine.ts')) {
   const config = JSON.parse(fs.readFileSync('seo/price-cut.config.json', 'utf-8')) as PriceCutConfig;
-  const rows = computePriceCutPreview(INITIAL_PRODUCTS, config);
-  const csvPath = writeDryRunCsv(rows, '2026-12-21');
-  const changed = rows.filter((r) => r.status !== 'SKIPPED');
-  const avgPct = changed.reduce((s, r) => s + r.effectivePercent, 0) / (changed.length || 1);
-  const beforeEUR = rows.reduce((s, r) => s + r.oldPriceCents, 0) / 100;
-  const afterEUR = rows.reduce((s, r) => s + r.newPriceCents, 0) / 100;
-  console.log(`Dry-run preview written to ${csvPath}`);
-  console.log(`Products: ${changed.length} adjusted, ${rows.length - changed.length} skipped`);
-  console.log(`Average effective cut: ${avgPct.toFixed(2)}%`);
-  console.log(`Catalog unit sum: €${beforeEUR.toFixed(2)} -> €${afterEUR.toFixed(2)}`);
+  const adjustmentsPath = 'seo/price-adjustments.json';
+  const existingAdjustments: PriceAdjustmentRecord[] = fs.existsSync(adjustmentsPath)
+    ? JSON.parse(fs.readFileSync(adjustmentsPath, 'utf-8'))
+    : [];
+
+  const rollbackArg = process.argv.find((a) => a.startsWith('--rollback='));
+  if (rollbackArg) {
+    const targetId = rollbackArg.split('=')[1];
+    const restored = rollbackPriceCutData(INITIAL_PRODUCTS, existingAdjustments, targetId);
+    let mockSrc = fs.readFileSync('src/data/mockData.ts', 'utf-8');
+    restored.forEach((p, idx) => {
+      const cur = INITIAL_PRODUCTS[idx];
+      if (p.priceEUR !== cur.priceEUR) {
+        mockSrc = mockSrc.replace(
+          new RegExp(`(id:\\s*'${p.id}'[\\s\\S]*?priceEUR:\\s*)${cur.priceEUR.toFixed(2)}`),
+          `$1${p.priceEUR.toFixed(2)}`
+        );
+      }
+      if (p.originalPriceEUR && cur.originalPriceEUR && p.originalPriceEUR !== cur.originalPriceEUR) {
+        mockSrc = mockSrc.replace(
+          new RegExp(`(id:\\s*'${p.id}'[\\s\\S]*?originalPriceEUR:\\s*)${cur.originalPriceEUR.toFixed(2)}`),
+          `$1${p.originalPriceEUR.toFixed(2)}`
+        );
+      }
+    });
+    fs.writeFileSync('src/data/mockData.ts', mockSrc);
+    fs.writeFileSync(
+      adjustmentsPath,
+      JSON.stringify(existingAdjustments.filter((a) => a.adjustmentId !== targetId), null, 2)
+    );
+    console.log(`Rolled back adjustment ${targetId} in src/data/mockData.ts.`);
+  } else if (process.argv.includes('--apply')) {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const backupPath = `seo/price-backup-${timestamp}.json`;
+    fs.writeFileSync(
+      backupPath,
+      JSON.stringify(
+        INITIAL_PRODUCTS.map((p) => ({
+          id: p.id,
+          sku: p.sku,
+          priceEUR: p.priceEUR,
+          originalPriceEUR: p.originalPriceEUR,
+        })),
+        null,
+        2
+      )
+    );
+
+    const { updatedProducts, newAdjustments, adjustmentId } = applyPriceCutToData(
+      INITIAL_PRODUCTS,
+      config,
+      existingAdjustments
+    );
+
+    if (newAdjustments.length === 0) {
+      console.log('No products modified (already adjusted — idempotent no-op).');
+    } else {
+      let mockSrc = fs.readFileSync('src/data/mockData.ts', 'utf-8');
+      updatedProducts.forEach((p, idx) => {
+        const cur = INITIAL_PRODUCTS[idx];
+        if (p.priceEUR !== cur.priceEUR) {
+          mockSrc = mockSrc.replace(
+            new RegExp(`(id:\\s*'${p.id}'[\\s\\S]*?priceEUR:\\s*)${cur.priceEUR.toFixed(2)}`),
+            `$1${p.priceEUR.toFixed(2)}`
+          );
+        }
+        if (p.originalPriceEUR && cur.originalPriceEUR && p.originalPriceEUR !== cur.originalPriceEUR) {
+          mockSrc = mockSrc.replace(
+            new RegExp(`(id:\\s*'${p.id}'[\\s\\S]*?originalPriceEUR:\\s*)${cur.originalPriceEUR.toFixed(2)}`),
+            `$1${p.originalPriceEUR.toFixed(2)}`
+          );
+        }
+      });
+      fs.writeFileSync('src/data/mockData.ts', mockSrc);
+      fs.writeFileSync(
+        adjustmentsPath,
+        JSON.stringify([...existingAdjustments, ...newAdjustments], null, 2)
+      );
+      console.log(`Applied price cut (${adjustmentId}) to ${newAdjustments.length} products. Backup: ${backupPath}`);
+    }
+  } else {
+    const rows = computePriceCutPreview(INITIAL_PRODUCTS, config);
+    const csvPath = writeDryRunCsv(rows, '2026-12-21');
+    const changed = rows.filter((r) => r.status !== 'SKIPPED');
+    const avgPct = changed.reduce((s, r) => s + r.effectivePercent, 0) / (changed.length || 1);
+    const beforeEUR = rows.reduce((s, r) => s + r.oldPriceCents, 0) / 100;
+    const afterEUR = rows.reduce((s, r) => s + r.newPriceCents, 0) / 100;
+    console.log(`Dry-run preview written to ${csvPath}`);
+    console.log(`Products: ${changed.length} adjusted, ${rows.length - changed.length} skipped`);
+    console.log(`Average effective cut: ${avgPct.toFixed(2)}%`);
+    console.log(`Catalog unit sum: €${beforeEUR.toFixed(2)} -> €${afterEUR.toFixed(2)}`);
+  }
 }
