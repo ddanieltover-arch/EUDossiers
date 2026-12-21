@@ -17,6 +17,7 @@ import {
   fromCents,
   WholesaleOrderCalculation,
 } from '../utils/wholesalePricing';
+import { calculateSeasonalPromo, SeasonalPromoResult } from '../utils/promoEngine';
 import { EXPORT_PREFIX } from '../brand';
 
 interface StoreContextType {
@@ -50,6 +51,7 @@ interface StoreContextType {
   cartSubtotalEUR: number;
   cartTotalEUR: number;
   wholesaleCalculation: WholesaleOrderCalculation;
+  seasonalPromo: SeasonalPromoResult;
 
   // GDPR & Privacy
   gdprPreferences: GDPRPreferences;
@@ -276,9 +278,18 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const clearCart = () => setCart([]);
 
-  // Cart Calculations (Base EUR via centralized wholesale tier engine)
+  // Cart Calculations (Base EUR via centralized wholesale tier engine + seasonal promo engine)
   const wholesaleCalculation = calculateWholesaleOrder(cart);
-  const cartSubtotalEUR = fromCents(wholesaleCalculation.wholesaleSubtotalCents);
+  const seasonalPromo = calculateSeasonalPromo(
+    wholesaleCalculation.lines.map(l => ({
+      productId: l.productId,
+      lineSubtotalCents: l.lineTotalCents,
+      wholesaleDiscountPercent: l.discountPercent,
+    }))
+  );
+  const cartSubtotalEUR = fromCents(
+    Math.max(0, wholesaleCalculation.wholesaleSubtotalCents - seasonalPromo.promoDiscountCents)
+  );
   const cartTotalEUR = cartSubtotalEUR;
 
   // GDPR Actions
@@ -577,6 +588,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         cartSubtotalEUR,
         cartTotalEUR,
         wholesaleCalculation,
+        seasonalPromo,
         gdprPreferences,
         updateGDPRPreferences,
         consentLogs,

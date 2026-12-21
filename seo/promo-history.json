@@ -1,0 +1,12 @@
+{
+  "campaigns": [
+    {
+      "id": "winter-2026-year-end",
+      "name": "Winter & Year-End Priority Dispatch",
+      "startAt": "2026-12-21T00:00:00+01:00",
+      "endAt": "2027-01-04T23:59:59+01:00",
+      "mechanics": ["free_shipping_threshold", "spend_and_save_capped", "priority_proforma"],
+      "status": "active"
+    }
+  ]
+}

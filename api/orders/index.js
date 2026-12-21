@@ -12927,6 +12927,83 @@ async function getWholesaleConfig() {
   return memoryConfig;
 }
 
+// src/config/promoConfig.ts
+var ACTIVE_SEASONAL_PROMO = {
+  enabled: true,
+  campaignId: "winter-2026-year-end",
+  campaignName: "Winter & Year-End Priority Dispatch",
+  seasonLabel: "Winter 2026 / Q1 Prep",
+  headline: "Free Insured EU Courier Over \u20AC500 + Year-End Spend & Save",
+  subheadline: "Automatic \u20AC500+ free insured courier dispatch across the EU, plus up to 15% Spend & Save on eligible orders through 4 January 2027.",
+  promoCode: "WINTER500",
+  timezone: "Europe/Berlin",
+  startAt: "2026-12-21T00:00:00+01:00",
+  endAt: "2027-01-04T23:59:59+01:00",
+  maxDiscountPercent: 20,
+  freeShippingThresholdCents: 5e4,
+  stackWithWholesale: false,
+  spendTiers: [
+    { minSpendCents: 8e4, discountPercent: 10, label: "Winter Tier 1 (\u20AC800+)" },
+    { minSpendCents: 15e4, discountPercent: 15, label: "Winter Tier 2 (\u20AC1,500+)" }
+  ],
+  termsSummary: "Valid 21 Dec 2026 \u2013 4 Jan 2027 (23:59 CET). Free insured EU courier applies automatically on qualifying orders of \u20AC500+. Spend & Save (10% at \u20AC800+, 15% at \u20AC1,500+) is capped at 20% max, does not stack with wholesale tiers (best-of applies), and excludes items under compliance review."
+};
+
+// src/utils/promoEngine.ts
+function getPromoLifecycleState(config2 = ACTIVE_SEASONAL_PROMO, now = /* @__PURE__ */ new Date()) {
+  if (!config2.enabled) return "disabled";
+  const nowMs = now.getTime();
+  const startMs = new Date(config2.startAt).getTime();
+  const endMs = new Date(config2.endAt).getTime();
+  if (nowMs < startMs) return "upcoming";
+  if (nowMs > endMs) return "ended";
+  return "active";
+}
+function calculateSeasonalPromo(items, config2 = ACTIVE_SEASONAL_PROMO, now = /* @__PURE__ */ new Date()) {
+  const state = getPromoLifecycleState(config2, now);
+  if (state !== "active") {
+    return {
+      state,
+      isActive: false,
+      eligibleSubtotalCents: 0,
+      promoDiscountCents: 0,
+      promoDiscountPercent: 0,
+      appliedTierLabel: null,
+      qualifiesForFreeShipping: false,
+      amountToFreeShippingCents: config2.freeShippingThresholdCents,
+      freeShippingProgressPercent: 0
+    };
+  }
+  const eligibleItems = items.filter((it2) => !isProductUnderComplianceReview(it2.productId));
+  const eligibleSubtotalCents = eligibleItems.reduce((sum, it2) => sum + Math.max(0, it2.lineSubtotalCents), 0);
+  const qualifiesForFreeShipping = eligibleSubtotalCents > 0 && eligibleSubtotalCents >= config2.freeShippingThresholdCents;
+  const amountToFreeShippingCents = Math.max(
+    0,
+    config2.freeShippingThresholdCents - eligibleSubtotalCents
+  );
+  const freeShippingProgressPercent = config2.freeShippingThresholdCents > 0 ? Math.min(100, Math.round(eligibleSubtotalCents / config2.freeShippingThresholdCents * 100)) : 0;
+  const matchedTier = [...config2.spendTiers].sort((a2, b2) => b2.minSpendCents - a2.minSpendCents).find((t) => eligibleSubtotalCents >= t.minSpendCents);
+  let promoDiscountPercent = matchedTier ? Math.min(matchedTier.discountPercent, config2.maxDiscountPercent) : 0;
+  const hasHigherWholesale = eligibleItems.some(
+    (it2) => (it2.wholesaleDiscountPercent || 0) >= promoDiscountPercent && promoDiscountPercent > 0
+  );
+  if (!config2.stackWithWholesale && hasHigherWholesale) {
+    promoDiscountPercent = 0;
+  }
+  const promoDiscountCents = promoDiscountPercent > 0 ? Math.round(eligibleSubtotalCents * promoDiscountPercent / 100) : 0;
+  return {
+    state,
+    isActive: true,
+    eligibleSubtotalCents,
+    promoDiscountCents,
+    promoDiscountPercent,
+    appliedTierLabel: promoDiscountPercent > 0 && matchedTier ? matchedTier.label : null,
+    qualifiesForFreeShipping,
+    amountToFreeShippingCents,
+    freeShippingProgressPercent
+  };
+}
+
 // src/server/orders-service.ts
 async function createCheckoutOrder(input, recordAdjustment) {
   for (const item of input.items) {
@@ -12986,6 +13063,19 @@ async function createCheckoutOrder(input, recordAdjustment) {
       };
     });
     verifiedSubtotalEUR = fromCents(calc.wholesaleSubtotalCents);
+    const seasonal = calculateSeasonalPromo(
+      calc.lines.map((l) => ({
+        productId: l.productId,
+        lineSubtotalCents: l.lineTotalCents,
+        wholesaleDiscountPercent: l.discountPercent
+      }))
+    );
+    if (seasonal.promoDiscountCents > 0) {
+      verifiedSubtotalEUR = Math.max(0, fromCents(calc.wholesaleSubtotalCents - seasonal.promoDiscountCents));
+    }
+    if (seasonal.qualifiesForFreeShipping) {
+      input.shippingFeeEUR = 0;
+    }
   }
   const verifiedCryptoDiscountEUR = input.paymentMethod === "crypto" ? Math.round(verifiedSubtotalEUR * 0.05 * 100) / 100 : 0;
   const verifiedTotalEUR = Math.max(

@@ -31,7 +31,9 @@ const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+import { Navigate } from 'react-router-dom';
 const WholesalePage = lazy(() => import('./pages/WholesalePage'));
+const DealsPage = lazy(() => import('./pages/DealsPage'));
 
 const RouteLoading: React.FC = () => (
   <div className="min-h-[50vh] flex items-center justify-center">
@@ -72,6 +74,8 @@ const AppContent: React.FC = () => {
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/wholesale" element={<WholesalePage />} />
+            <Route path="/deals" element={<DealsPage />} />
+            <Route path="/winter-offers" element={<Navigate to="/deals" replace />} />
             <Route path="/admin" element={<AdminLoginPage />} />
             <Route path="/admin/portal" element={<AdminPortalPage />} />
           </Routes>
@@ -228,6 +232,11 @@ const AppContent: React.FC = () => {
                 <li>
                   <Link to="/wholesale" className="hover:text-[#04928F] transition-colors font-semibold">
                     Wholesale &amp; Bulk Orders
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/deals" className="hover:text-[#04928F] transition-colors font-semibold">
+                    Seasonal Offers
                   </Link>
                 </li>
                 <li>

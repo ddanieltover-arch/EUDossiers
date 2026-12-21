@@ -53,7 +53,7 @@ for (const p of INITIAL_PRODUCTS) {
   }
 }
 assert(!anyProductInSitemap, '3. All 28 restricted catalogue products are absent from sitemap.xml');
-const expectedSitemapUrlsCount = 6 + BLOG_POSTS.length; // 5 core (incl. /wholesale) + 1 blog hub + N blog guides
+const expectedSitemapUrlsCount = 7 + BLOG_POSTS.length; // 6 core (incl. /wholesale, /deals) + 1 blog hub + N blog guides
 assert(sitemapUrls.length === expectedSitemapUrlsCount, `3b. Sitemap contains exactly ${expectedSitemapUrlsCount} verified indexable URLs`, `Got ${sitemapUrls.length}`);
 
 // 4. No Product or Offer promotional JSON-LD emitted for restricted products
@@ -124,7 +124,7 @@ const approvedCanAddToCart = simulateAddToCart(hypotheticalApprovedProduct);
 assert(!approvedReviewStatus && approvedCanAddToCart, '7. Approved products remain completely unaffected by the compliance policy');
 
 // 8. Legitimate content pages remain indexable
-const corePages = ['https://eudossier.eu/', 'https://eudossier.eu/catalogue', 'https://eudossier.eu/wholesale', 'https://eudossier.eu/contact', 'https://eudossier.eu/privacy', 'https://eudossier.eu/blog'];
+const corePages = ['https://eudossier.eu/', 'https://eudossier.eu/catalogue', 'https://eudossier.eu/wholesale', 'https://eudossier.eu/deals', 'https://eudossier.eu/contact', 'https://eudossier.eu/privacy', 'https://eudossier.eu/blog'];
 const allCorePagesInSitemap = corePages.every(p => sitemapUrls.includes(p));
 const allBlogPostsInSitemap = BLOG_POSTS.every(b => sitemapUrls.includes(`https://eudossier.eu/blog/${b.slug}`));
 assert(allCorePagesInSitemap && allBlogPostsInSitemap, `8. Legitimate content pages (4 core + 1 blog hub + ${BLOG_POSTS.length} blog guides) remain indexable in sitemap`);

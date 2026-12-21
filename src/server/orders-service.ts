@@ -5,6 +5,7 @@ import { notifyOrderPlaced, notifyOrderUpdated } from './email/notifications';
 import { isProductUnderComplianceReview } from '../data/compliancePolicy';
 import { calculateWholesaleOrder, fromCents } from '../utils/wholesalePricing';
 import { getWholesaleConfig } from './wholesale-repository';
+import { calculateSeasonalPromo } from '../utils/promoEngine';
 
 export type CreateOrderInput = {
   customerName: string;
@@ -96,6 +97,19 @@ export async function createCheckoutOrder(
       };
     });
     verifiedSubtotalEUR = fromCents(calc.wholesaleSubtotalCents);
+    const seasonal = calculateSeasonalPromo(
+      calc.lines.map((l) => ({
+        productId: l.productId,
+        lineSubtotalCents: l.lineTotalCents,
+        wholesaleDiscountPercent: l.discountPercent,
+      }))
+    );
+    if (seasonal.promoDiscountCents > 0) {
+      verifiedSubtotalEUR = Math.max(0, fromCents(calc.wholesaleSubtotalCents - seasonal.promoDiscountCents));
+    }
+    if (seasonal.qualifiesForFreeShipping) {
+      input.shippingFeeEUR = 0;
+    }
   }
   const verifiedCryptoDiscountEUR =
     input.paymentMethod === 'crypto' ? Math.round(verifiedSubtotalEUR * 0.05 * 100) / 100 : 0;

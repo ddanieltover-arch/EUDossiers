@@ -1,0 +1,16 @@
+{
+  "campaignId": "winter-2026-year-end",
+  "name": "Winter & Year-End Priority Dispatch",
+  "startAt": "2026-12-21T00:00:00+01:00",
+  "endAt": "2027-01-04T23:59:59+01:00",
+  "landingUrl": "https://eudossier.eu/deals?utm_source=promo&utm_medium=banner&utm_campaign=winter-2026-year-end",
+  "copyVariants": {
+    "headlines": [
+      "Free Insured EU Courier Over €500 + Year-End Spend & Save",
+      "Winter Priority Dispatch: Complimentary EU Delivery on €500+",
+      "Close Q4 Prepared: Up to 15% Spend & Save Through 4 Jan"
+    ],
+    "whatsappBroadcast": "Eudossier Winter & Year-End Priority Window is live through 4 Jan 2027: Free insured EU courier on qualifying orders €500+ and up to 15% Spend & Save. View details: https://eudossier.eu/deals?utm_source=whatsapp&utm_medium=broadcast&utm_campaign=winter-2026-year-end",
+    "emailSubject": "Year-End Priority Dispatch: Free Insured EU Courier €500+ (Ends 4 Jan)"
+  }
+}

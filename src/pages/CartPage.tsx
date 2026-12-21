@@ -17,6 +17,7 @@ const CartPage: React.FC = () => {
     cartSubtotalEUR,
     cartTotalEUR,
     wholesaleCalculation,
+    seasonalPromo,
   } = useStore();
   const { t, i18n } = useTranslation('cart');
   const { t: tc } = useTranslation('common');
@@ -123,11 +124,33 @@ const CartPage: React.FC = () => {
                   <span>-{formatPriceEUR(wholesaleCalculation.totalSavingsCents / 100)}</span>
                 </div>
               )}
+              {seasonalPromo.promoDiscountCents > 0 && (
+                <div className="flex justify-between text-amber-600 dark:text-amber-400 font-semibold">
+                  <span>Seasonal Offer ({seasonalPromo.appliedTierLabel})</span>
+                  <span>-{formatPriceEUR(seasonalPromo.promoDiscountCents / 100)}</span>
+                </div>
+              )}
               <div className="flex justify-between items-baseline pt-3 border-t border-[var(--color-border)] font-bold">
                 <span className="text-[var(--color-text-primary)] text-sm">{t('total')}</span>
                 <span className="text-lg text-[var(--color-text-primary)] font-black">{formatPriceEUR(cartTotalEUR)}</span>
               </div>
             </div>
+
+            {seasonalPromo.isActive && (
+              <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs space-y-1.5">
+                <div className="font-semibold text-[var(--color-text-primary)]">
+                  {seasonalPromo.qualifiesForFreeShipping
+                    ? 'Free Insured EU Courier Unlocked!'
+                    : `Add ${formatPriceEUR(seasonalPromo.amountToFreeShippingCents / 100)} more for Free Insured EU Courier`}
+                </div>
+                <div className="w-full h-2 rounded-full bg-[var(--color-bg-tertiary)] overflow-hidden">
+                  <div
+                    className="h-full bg-[#04928F] transition-all"
+                    style={{ width: `${seasonalPromo.freeShippingProgressPercent}%` }}
+                  />
+                </div>
+              </div>
+            )}
 
             {wholesaleCalculation.nextTierNudge && (
               <div className="rounded-xl bg-[#04928F]/10 border border-[#04928F]/25 p-3 text-xs text-[var(--color-text-primary)]">

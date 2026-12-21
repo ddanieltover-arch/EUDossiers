@@ -9,8 +9,10 @@ import {
   Moon,
   Mail,
   BookOpen,
-  Layers
+  Layers,
+  Sparkles
 } from 'lucide-react';
+import { getPromoLifecycleState } from '../utils/promoEngine';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../context/StoreContext';
@@ -38,6 +40,8 @@ export const Navbar: React.FC = () => {
   const isCatalogue = location.pathname.startsWith('/catalogue');
   const isHome = location.pathname === '/';
   const isWholesale = location.pathname.startsWith('/wholesale');
+  const isDeals = location.pathname.startsWith('/deals');
+  const isPromoActive = getPromoLifecycleState() === 'active';
   const isBlog = location.pathname.startsWith('/blog');
   const isContact = location.pathname === '/contact';
 
@@ -129,6 +133,19 @@ export const Navbar: React.FC = () => {
                 <Layers className="w-3.5 h-3.5" />
                 <span>Wholesale</span>
               </Link>
+              {isPromoActive && (
+                <Link
+                  to="/deals"
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    isDeals
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Winter Offers</span>
+                </Link>
+              )}
               <Link
                 to="/blog"
                 className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${

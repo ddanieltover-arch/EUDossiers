@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-21T17:19:23+01:00",
+  "timezone": "Europe/Berlin",
+  "location": "Berlin, Germany (EU Single Market)",
+  "season": "Winter (Northern Hemisphere)",
+  "occasions": [
+    {
+      "id": "winter-year-end-2026",
+      "name": "Year-End & New Year Q1 Preparation",
+      "startDate": "2026-12-21",
+      "endDate": "2027-01-04",
+      "type": "seasonal-shopping",
+      "relevance": "high",
+      "leadTimeDays": 0,
+      "notes": "Peak year-end administrative planning, winter travel & Q1 institutional dossier preparation."
+    },
+    {
+      "id": "christmas-boxing-2026",
+      "name": "Christmas & Boxing Day Holiday Window",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-26",
+      "type": "cultural-holiday",
+      "relevance": "medium",
+      "leadTimeDays": 3,
+      "notes": "Respectful holiday dispatch notice and insured courier priority."
+    },
+    {
+      "id": "january-reset-2027",
+      "name": "January Q1 Business & Mobility Kickoff",
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-31",
+      "type": "payday-planning",
+      "relevance": "high",
+      "leadTimeDays": 7,
+      "notes": "Post-holiday institutional budgets open; strong demand for bulk reference specimens."
+    },
+    {
+      "id": "february-travel-2027",
+      "name": "Winter Travel & Schengen Prep",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-20",
+      "type": "travel-seasonal",
+      "relevance": "medium",
+      "leadTimeDays": 7,
+      "notes": "Winter holiday travel documentation & residence verification guidance."
+    },
+    {
+      "id": "spring-q1-close-2027",
+      "name": "March Q1 Procurement Close",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-21",
+      "type": "institutional-cycle",
+      "relevance": "high",
+      "leadTimeDays": 10,
+      "notes": "End-of-quarter budget utilization and bulk order consolidation."
+    }
+  ]
+}
