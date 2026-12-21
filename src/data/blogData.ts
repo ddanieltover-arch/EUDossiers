@@ -1,3 +1,5 @@
+import autoBlogPosts from './autoBlogPosts.json';
+
 export interface OutboundLink {
   title: string;
   url: string;
@@ -1509,5 +1511,6 @@ To inspect any specimen directly, navigate to any item in our catalogue and view
             "description": "Official sovereign documentation"
       }
 ]
-  }
+  },
+  ...(autoBlogPosts as BlogPost[])
 ];

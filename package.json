@@ -13,7 +13,12 @@
     "db:seed": "tsx scripts/seed-products.ts",
     "db:sync-translations": "tsx scripts/sync-product-translations.ts",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "blog:plan": "tsx scripts/blog/planner.ts",
+    "blog:generate": "tsx scripts/blog/publish.ts --dry-run",
+    "blog:publish": "tsx scripts/blog/publish.ts",
+    "blog:check": "tsx scripts/test-auto-blog.ts",
+    "blog:unpublish": "tsx scripts/blog/publish.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

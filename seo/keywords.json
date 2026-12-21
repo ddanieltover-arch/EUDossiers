@@ -1,0 +1,17 @@
+{
+  "mode": "discovered",
+  "keywords": [
+    { "keyword": "france national id card verification", "variants": ["cnie verification", "ants french id"], "priority": 10, "intent": "informational", "target": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie", "source": "site-catalog" },
+    { "keyword": "icao 9303 biometric passport standards", "variants": ["eac biometric chip", "mrz check digit"], "priority": 10, "intent": "informational", "target": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration", "source": "site-catalog" },
+    { "keyword": "german electronic residence permit eat", "variants": ["elektronischer aufenthaltstitel", "bamf residence card"], "priority": 9, "intent": "informational", "target": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat", "source": "site-catalog" },
+    { "keyword": "spanish dni electronico 4.0 features", "variants": ["dnie 4.0", "policia nacional dni"], "priority": 9, "intent": "informational", "target": "/catalogue/registered-spanish-id-card-dni-electronico-4-0", "source": "site-catalog" },
+    { "keyword": "italian cie 3.0 nfc inspection", "variants": ["carta d'identita elettronica", "ipzs cie"], "priority": 9, "intent": "informational", "target": "/catalogue/italian-electronic-id-card-carta-didentita-cie", "source": "site-catalog" },
+    { "keyword": "eu regulation 2019 1157 id card security", "variants": ["eu id card harmonization", "polycarbonate id card"], "priority": 8, "intent": "informational", "target": "/blog", "source": "eu-regulatory-discovery" },
+    { "keyword": "prado document verification database guide", "variants": ["council of the eu prado", "authentic specimen comparison"], "priority": 8, "intent": "how-to", "target": "/catalogue", "source": "eu-regulatory-discovery" },
+    { "keyword": "wholesale document specimens for compliance training", "variants": ["bulk reference specimens eu", "institutional specimen kit"], "priority": 9, "intent": "commercial", "target": "/wholesale", "source": "site-wholesale" },
+    { "keyword": "eu driving licence directive 2006 126 ec", "variants": ["eu fuhrerschein categories", "permis de conduire security"], "priority": 8, "intent": "informational", "target": "/catalogue/registered-german-drivers-license-eu-fuhrerschein", "source": "eu-regulatory-discovery" },
+    { "keyword": "schengen visa sticker security features", "variants": ["uniform format visa eu", "vis biometric verification"], "priority": 8, "intent": "informational", "target": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa", "source": "site-catalog" },
+    { "keyword": "swiss pass 22 fedpol biometric design", "variants": ["schweizer pass 22", "swiss passport uv features"], "priority": 7, "intent": "informational", "target": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22", "source": "site-catalog" },
+    { "keyword": "proforma invoice for institutional document procurement", "variants": ["b2b specimen proforma", "eu compliance procurement"], "priority": 8, "intent": "commercial", "target": "/wholesale", "source": "site-wholesale" }
+  ]
+}

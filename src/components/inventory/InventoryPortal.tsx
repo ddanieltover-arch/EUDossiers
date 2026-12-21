@@ -39,6 +39,7 @@ import { downloadOfficialEuInvoice } from '../../utils/generateInvoicePdf';
 import { ComplianceRegisterView } from './ComplianceRegisterView';
 import { QuotationsLedgerView } from './QuotationsLedgerView';
 import { WholesaleAdminView } from './WholesaleAdminView';
+import { BlogCalendarAdminView } from './BlogCalendarAdminView';
 
 export const InventoryPortal: React.FC = () => {
   const { 
@@ -63,7 +64,7 @@ export const InventoryPortal: React.FC = () => {
   const [selectedStockFilter, setSelectedStockFilter] = useState<'all' | 'low' | 'out'>('all');
 
   // Admin Portal Tab Navigation
-  const [activeTab, setActiveTab] = useState<'overview' | 'inventory' | 'orders' | 'quotations' | 'wholesale' | 'privacy' | 'audit' | 'compliance'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'inventory' | 'orders' | 'quotations' | 'wholesale' | 'blog' | 'privacy' | 'audit' | 'compliance'>('overview');
   const [quoteCount, setQuoteCount] = useState<number>(0);
 
   useEffect(() => {
@@ -448,6 +449,16 @@ export const InventoryPortal: React.FC = () => {
         >
           <Layers className="w-4 h-4 text-[#04928F]" />
           <span>Wholesale &amp; Invoices</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('blog')}
+          className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 ${
+            activeTab === 'blog' ? 'bg-blue-600 text-[var(--color-text-primary)] shadow-md' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'
+          }`}
+        >
+          <Clock className="w-4 h-4 text-amber-400" />
+          <span>Content Calendar</span>
         </button>
 
         <button
@@ -951,6 +962,10 @@ export const InventoryPortal: React.FC = () => {
 
       {activeTab === 'wholesale' && (
         <WholesaleAdminView />
+      )}
+
+      {activeTab === 'blog' && (
+        <BlogCalendarAdminView />
       )}
 
       {/* ========================================================================= */}

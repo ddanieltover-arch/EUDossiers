@@ -1,0 +1,834 @@
+{
+  "keywordHash": "ebbd278e8af38625a594f10b832243dafbb98297a224b6444c30f4fa58c5f63a",
+  "updatedAt": "2026-12-21T16:25:05.938Z",
+  "topics": [
+    {
+      "id": "top-f2a2f7d7",
+      "keyword": "france national id card verification",
+      "secondaryKeywords": [
+        "cnie verification",
+        "ants french id"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to France National Id Card Verification",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern france national id card verification?",
+        "How do EU compliance teams verify france national id card verification?",
+        "What documentation is required for france national id card verification?"
+      ],
+      "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
+      "priority": 10,
+      "status": "scheduled",
+      "publishAt": "2026-12-23",
+      "url": "/blog/france-national-id-card-verification-informational",
+      "week": 1
+    },
+    {
+      "id": "top-600db8e1",
+      "keyword": "france national id card verification",
+      "secondaryKeywords": [
+        "cnie verification",
+        "ants french id"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: France National Id Card Verification",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern france national id card verification?",
+        "How do EU compliance teams verify france national id card verification?",
+        "What documentation is required for france national id card verification?"
+      ],
+      "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
+      "priority": 10,
+      "status": "scheduled",
+      "publishAt": "2026-12-21",
+      "url": "/blog/france-national-id-card-verification-commercial",
+      "week": 1
+    },
+    {
+      "id": "top-af84bfd9",
+      "keyword": "france national id card verification",
+      "secondaryKeywords": [
+        "cnie verification",
+        "ants french id"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "France National Id Card Verification: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern france national id card verification?",
+        "How do EU compliance teams verify france national id card verification?",
+        "What documentation is required for france national id card verification?"
+      ],
+      "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
+      "priority": 10,
+      "status": "scheduled",
+      "publishAt": "2026-12-25",
+      "url": "/blog/france-national-id-card-verification-comparison",
+      "week": 1
+    },
+    {
+      "id": "top-89faf268",
+      "keyword": "icao 9303 biometric passport standards",
+      "secondaryKeywords": [
+        "eac biometric chip",
+        "mrz check digit"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Icao 9303 Biometric Passport Standards",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern icao 9303 biometric passport standards?",
+        "How do EU compliance teams verify icao 9303 biometric passport standards?",
+        "What documentation is required for icao 9303 biometric passport standards?"
+      ],
+      "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
+      "priority": 10,
+      "status": "scheduled",
+      "publishAt": "2026-12-30",
+      "url": "/blog/icao-9303-biometric-passport-standards-informational",
+      "week": 2
+    },
+    {
+      "id": "top-a6166a5f",
+      "keyword": "icao 9303 biometric passport standards",
+      "secondaryKeywords": [
+        "eac biometric chip",
+        "mrz check digit"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Icao 9303 Biometric Passport Standards",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern icao 9303 biometric passport standards?",
+        "How do EU compliance teams verify icao 9303 biometric passport standards?",
+        "What documentation is required for icao 9303 biometric passport standards?"
+      ],
+      "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
+      "priority": 10,
+      "status": "scheduled",
+      "publishAt": "2026-12-28",
+      "url": "/blog/icao-9303-biometric-passport-standards-commercial",
+      "week": 2
+    },
+    {
+      "id": "top-338f8514",
+      "keyword": "icao 9303 biometric passport standards",
+      "secondaryKeywords": [
+        "eac biometric chip",
+        "mrz check digit"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Icao 9303 Biometric Passport Standards: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern icao 9303 biometric passport standards?",
+        "How do EU compliance teams verify icao 9303 biometric passport standards?",
+        "What documentation is required for icao 9303 biometric passport standards?"
+      ],
+      "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
+      "priority": 10,
+      "status": "scheduled",
+      "publishAt": "2027-01-01",
+      "url": "/blog/icao-9303-biometric-passport-standards-comparison",
+      "week": 2
+    },
+    {
+      "id": "top-60418ec7",
+      "keyword": "german electronic residence permit eat",
+      "secondaryKeywords": [
+        "elektronischer aufenthaltstitel",
+        "bamf residence card"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to German Electronic Residence Permit Eat",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern german electronic residence permit eat?",
+        "How do EU compliance teams verify german electronic residence permit eat?",
+        "What documentation is required for german electronic residence permit eat?"
+      ],
+      "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-06",
+      "url": "/blog/german-electronic-residence-permit-eat-informational",
+      "week": 3
+    },
+    {
+      "id": "top-f2185504",
+      "keyword": "german electronic residence permit eat",
+      "secondaryKeywords": [
+        "elektronischer aufenthaltstitel",
+        "bamf residence card"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: German Electronic Residence Permit Eat",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern german electronic residence permit eat?",
+        "How do EU compliance teams verify german electronic residence permit eat?",
+        "What documentation is required for german electronic residence permit eat?"
+      ],
+      "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-04",
+      "url": "/blog/german-electronic-residence-permit-eat-commercial",
+      "week": 3
+    },
+    {
+      "id": "top-65619899",
+      "keyword": "german electronic residence permit eat",
+      "secondaryKeywords": [
+        "elektronischer aufenthaltstitel",
+        "bamf residence card"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "German Electronic Residence Permit Eat: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern german electronic residence permit eat?",
+        "How do EU compliance teams verify german electronic residence permit eat?",
+        "What documentation is required for german electronic residence permit eat?"
+      ],
+      "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-08",
+      "url": "/blog/german-electronic-residence-permit-eat-comparison",
+      "week": 3
+    },
+    {
+      "id": "top-160a82ae",
+      "keyword": "spanish dni electronico 4.0 features",
+      "secondaryKeywords": [
+        "dnie 4.0",
+        "policia nacional dni"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Spanish Dni Electronico 4.0 Features",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern spanish dni electronico 4.0 features?",
+        "How do EU compliance teams verify spanish dni electronico 4.0 features?",
+        "What documentation is required for spanish dni electronico 4.0 features?"
+      ],
+      "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-13",
+      "url": "/blog/spanish-dni-electronico-4-0-features-informational",
+      "week": 4
+    },
+    {
+      "id": "top-ce4d68b2",
+      "keyword": "spanish dni electronico 4.0 features",
+      "secondaryKeywords": [
+        "dnie 4.0",
+        "policia nacional dni"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Spanish Dni Electronico 4.0 Features",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern spanish dni electronico 4.0 features?",
+        "How do EU compliance teams verify spanish dni electronico 4.0 features?",
+        "What documentation is required for spanish dni electronico 4.0 features?"
+      ],
+      "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-11",
+      "url": "/blog/spanish-dni-electronico-4-0-features-commercial",
+      "week": 4
+    },
+    {
+      "id": "top-41a3ae7e",
+      "keyword": "spanish dni electronico 4.0 features",
+      "secondaryKeywords": [
+        "dnie 4.0",
+        "policia nacional dni"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Spanish Dni Electronico 4.0 Features: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern spanish dni electronico 4.0 features?",
+        "How do EU compliance teams verify spanish dni electronico 4.0 features?",
+        "What documentation is required for spanish dni electronico 4.0 features?"
+      ],
+      "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-15",
+      "url": "/blog/spanish-dni-electronico-4-0-features-comparison",
+      "week": 4
+    },
+    {
+      "id": "top-640302bc",
+      "keyword": "italian cie 3.0 nfc inspection",
+      "secondaryKeywords": [
+        "carta d'identita elettronica",
+        "ipzs cie"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Italian Cie 3.0 Nfc Inspection",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern italian cie 3.0 nfc inspection?",
+        "How do EU compliance teams verify italian cie 3.0 nfc inspection?",
+        "What documentation is required for italian cie 3.0 nfc inspection?"
+      ],
+      "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-20",
+      "url": "/blog/italian-cie-3-0-nfc-inspection-informational",
+      "week": 5
+    },
+    {
+      "id": "top-59f5a92f",
+      "keyword": "italian cie 3.0 nfc inspection",
+      "secondaryKeywords": [
+        "carta d'identita elettronica",
+        "ipzs cie"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Italian Cie 3.0 Nfc Inspection",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern italian cie 3.0 nfc inspection?",
+        "How do EU compliance teams verify italian cie 3.0 nfc inspection?",
+        "What documentation is required for italian cie 3.0 nfc inspection?"
+      ],
+      "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-18",
+      "url": "/blog/italian-cie-3-0-nfc-inspection-commercial",
+      "week": 5
+    },
+    {
+      "id": "top-e8b06bf6",
+      "keyword": "italian cie 3.0 nfc inspection",
+      "secondaryKeywords": [
+        "carta d'identita elettronica",
+        "ipzs cie"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Italian Cie 3.0 Nfc Inspection: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern italian cie 3.0 nfc inspection?",
+        "How do EU compliance teams verify italian cie 3.0 nfc inspection?",
+        "What documentation is required for italian cie 3.0 nfc inspection?"
+      ],
+      "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-22",
+      "url": "/blog/italian-cie-3-0-nfc-inspection-comparison",
+      "week": 5
+    },
+    {
+      "id": "top-12c5b422",
+      "keyword": "eu regulation 2019 1157 id card security",
+      "secondaryKeywords": [
+        "eu id card harmonization",
+        "polycarbonate id card"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Eu Regulation 2019 1157 Id Card Security",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern eu regulation 2019 1157 id card security?",
+        "How do EU compliance teams verify eu regulation 2019 1157 id card security?",
+        "What documentation is required for eu regulation 2019 1157 id card security?"
+      ],
+      "targetPage": "/blog",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-03",
+      "url": "/blog/eu-regulation-2019-1157-id-card-security-informational",
+      "week": 7
+    },
+    {
+      "id": "top-9cbe8bb2",
+      "keyword": "eu regulation 2019 1157 id card security",
+      "secondaryKeywords": [
+        "eu id card harmonization",
+        "polycarbonate id card"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Eu Regulation 2019 1157 Id Card Security",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern eu regulation 2019 1157 id card security?",
+        "How do EU compliance teams verify eu regulation 2019 1157 id card security?",
+        "What documentation is required for eu regulation 2019 1157 id card security?"
+      ],
+      "targetPage": "/blog",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-01",
+      "url": "/blog/eu-regulation-2019-1157-id-card-security-commercial",
+      "week": 7
+    },
+    {
+      "id": "top-b772eca4",
+      "keyword": "eu regulation 2019 1157 id card security",
+      "secondaryKeywords": [
+        "eu id card harmonization",
+        "polycarbonate id card"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Eu Regulation 2019 1157 Id Card Security: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern eu regulation 2019 1157 id card security?",
+        "How do EU compliance teams verify eu regulation 2019 1157 id card security?",
+        "What documentation is required for eu regulation 2019 1157 id card security?"
+      ],
+      "targetPage": "/blog",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-05",
+      "url": "/blog/eu-regulation-2019-1157-id-card-security-comparison",
+      "week": 7
+    },
+    {
+      "id": "top-4c3e52bf",
+      "keyword": "prado document verification database guide",
+      "secondaryKeywords": [
+        "council of the eu prado",
+        "authentic specimen comparison"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Prado Document Verification Database Guide",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern prado document verification database guide?",
+        "How do EU compliance teams verify prado document verification database guide?",
+        "What documentation is required for prado document verification database guide?"
+      ],
+      "targetPage": "/catalogue",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-10",
+      "url": "/blog/prado-document-verification-database-guide-informational",
+      "week": 8
+    },
+    {
+      "id": "top-ac0e130a",
+      "keyword": "prado document verification database guide",
+      "secondaryKeywords": [
+        "council of the eu prado",
+        "authentic specimen comparison"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Prado Document Verification Database Guide",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern prado document verification database guide?",
+        "How do EU compliance teams verify prado document verification database guide?",
+        "What documentation is required for prado document verification database guide?"
+      ],
+      "targetPage": "/catalogue",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-08",
+      "url": "/blog/prado-document-verification-database-guide-commercial",
+      "week": 8
+    },
+    {
+      "id": "top-ae7e0e99",
+      "keyword": "prado document verification database guide",
+      "secondaryKeywords": [
+        "council of the eu prado",
+        "authentic specimen comparison"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Prado Document Verification Database Guide: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern prado document verification database guide?",
+        "How do EU compliance teams verify prado document verification database guide?",
+        "What documentation is required for prado document verification database guide?"
+      ],
+      "targetPage": "/catalogue",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-12",
+      "url": "/blog/prado-document-verification-database-guide-comparison",
+      "week": 8
+    },
+    {
+      "id": "top-0895c6b2",
+      "keyword": "wholesale document specimens for compliance training",
+      "secondaryKeywords": [
+        "bulk reference specimens eu",
+        "institutional specimen kit"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Wholesale Document Specimens For Compliance Training",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern wholesale document specimens for compliance training?",
+        "How do EU compliance teams verify wholesale document specimens for compliance training?",
+        "What documentation is required for wholesale document specimens for compliance training?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-27",
+      "url": "/blog/wholesale-document-specimens-for-compliance-training-informational",
+      "week": 6
+    },
+    {
+      "id": "top-1fa2084a",
+      "keyword": "wholesale document specimens for compliance training",
+      "secondaryKeywords": [
+        "bulk reference specimens eu",
+        "institutional specimen kit"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Wholesale Document Specimens For Compliance Training",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern wholesale document specimens for compliance training?",
+        "How do EU compliance teams verify wholesale document specimens for compliance training?",
+        "What documentation is required for wholesale document specimens for compliance training?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-25",
+      "url": "/blog/wholesale-document-specimens-for-compliance-training-commercial",
+      "week": 6
+    },
+    {
+      "id": "top-5ea65b11",
+      "keyword": "wholesale document specimens for compliance training",
+      "secondaryKeywords": [
+        "bulk reference specimens eu",
+        "institutional specimen kit"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Wholesale Document Specimens For Compliance Training: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern wholesale document specimens for compliance training?",
+        "How do EU compliance teams verify wholesale document specimens for compliance training?",
+        "What documentation is required for wholesale document specimens for compliance training?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 9,
+      "status": "scheduled",
+      "publishAt": "2027-01-29",
+      "url": "/blog/wholesale-document-specimens-for-compliance-training-comparison",
+      "week": 6
+    },
+    {
+      "id": "top-f7de3452",
+      "keyword": "eu driving licence directive 2006 126 ec",
+      "secondaryKeywords": [
+        "eu fuhrerschein categories",
+        "permis de conduire security"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Eu Driving Licence Directive 2006 126 Ec",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern eu driving licence directive 2006 126 ec?",
+        "How do EU compliance teams verify eu driving licence directive 2006 126 ec?",
+        "What documentation is required for eu driving licence directive 2006 126 ec?"
+      ],
+      "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-17",
+      "url": "/blog/eu-driving-licence-directive-2006-126-ec-informational",
+      "week": 9
+    },
+    {
+      "id": "top-8db05306",
+      "keyword": "eu driving licence directive 2006 126 ec",
+      "secondaryKeywords": [
+        "eu fuhrerschein categories",
+        "permis de conduire security"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Eu Driving Licence Directive 2006 126 Ec",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern eu driving licence directive 2006 126 ec?",
+        "How do EU compliance teams verify eu driving licence directive 2006 126 ec?",
+        "What documentation is required for eu driving licence directive 2006 126 ec?"
+      ],
+      "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-15",
+      "url": "/blog/eu-driving-licence-directive-2006-126-ec-commercial",
+      "week": 9
+    },
+    {
+      "id": "top-b1d9d4dd",
+      "keyword": "eu driving licence directive 2006 126 ec",
+      "secondaryKeywords": [
+        "eu fuhrerschein categories",
+        "permis de conduire security"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Eu Driving Licence Directive 2006 126 Ec: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern eu driving licence directive 2006 126 ec?",
+        "How do EU compliance teams verify eu driving licence directive 2006 126 ec?",
+        "What documentation is required for eu driving licence directive 2006 126 ec?"
+      ],
+      "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-19",
+      "url": "/blog/eu-driving-licence-directive-2006-126-ec-comparison",
+      "week": 9
+    },
+    {
+      "id": "top-62c4f0f8",
+      "keyword": "schengen visa sticker security features",
+      "secondaryKeywords": [
+        "uniform format visa eu",
+        "vis biometric verification"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Schengen Visa Sticker Security Features",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern schengen visa sticker security features?",
+        "How do EU compliance teams verify schengen visa sticker security features?",
+        "What documentation is required for schengen visa sticker security features?"
+      ],
+      "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-24",
+      "url": "/blog/schengen-visa-sticker-security-features-informational",
+      "week": 10
+    },
+    {
+      "id": "top-85c11a82",
+      "keyword": "schengen visa sticker security features",
+      "secondaryKeywords": [
+        "uniform format visa eu",
+        "vis biometric verification"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Schengen Visa Sticker Security Features",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern schengen visa sticker security features?",
+        "How do EU compliance teams verify schengen visa sticker security features?",
+        "What documentation is required for schengen visa sticker security features?"
+      ],
+      "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-22",
+      "url": "/blog/schengen-visa-sticker-security-features-commercial",
+      "week": 10
+    },
+    {
+      "id": "top-60a0edf7",
+      "keyword": "schengen visa sticker security features",
+      "secondaryKeywords": [
+        "uniform format visa eu",
+        "vis biometric verification"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Schengen Visa Sticker Security Features: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern schengen visa sticker security features?",
+        "How do EU compliance teams verify schengen visa sticker security features?",
+        "What documentation is required for schengen visa sticker security features?"
+      ],
+      "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-02-26",
+      "url": "/blog/schengen-visa-sticker-security-features-comparison",
+      "week": 10
+    },
+    {
+      "id": "top-15bf90d0",
+      "keyword": "swiss pass 22 fedpol biometric design",
+      "secondaryKeywords": [
+        "schweizer pass 22",
+        "swiss passport uv features"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Swiss Pass 22 Fedpol Biometric Design",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern swiss pass 22 fedpol biometric design?",
+        "How do EU compliance teams verify swiss pass 22 fedpol biometric design?",
+        "What documentation is required for swiss pass 22 fedpol biometric design?"
+      ],
+      "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
+      "priority": 7,
+      "status": "scheduled",
+      "publishAt": "2027-03-10",
+      "url": "/blog/swiss-pass-22-fedpol-biometric-design-informational",
+      "week": 12
+    },
+    {
+      "id": "top-141f7290",
+      "keyword": "swiss pass 22 fedpol biometric design",
+      "secondaryKeywords": [
+        "schweizer pass 22",
+        "swiss passport uv features"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Swiss Pass 22 Fedpol Biometric Design",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern swiss pass 22 fedpol biometric design?",
+        "How do EU compliance teams verify swiss pass 22 fedpol biometric design?",
+        "What documentation is required for swiss pass 22 fedpol biometric design?"
+      ],
+      "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
+      "priority": 7,
+      "status": "scheduled",
+      "publishAt": "2027-03-08",
+      "url": "/blog/swiss-pass-22-fedpol-biometric-design-commercial",
+      "week": 12
+    },
+    {
+      "id": "top-c0640d33",
+      "keyword": "swiss pass 22 fedpol biometric design",
+      "secondaryKeywords": [
+        "schweizer pass 22",
+        "swiss passport uv features"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Swiss Pass 22 Fedpol Biometric Design: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern swiss pass 22 fedpol biometric design?",
+        "How do EU compliance teams verify swiss pass 22 fedpol biometric design?",
+        "What documentation is required for swiss pass 22 fedpol biometric design?"
+      ],
+      "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
+      "priority": 7,
+      "status": "scheduled",
+      "publishAt": "2027-03-12",
+      "url": "/blog/swiss-pass-22-fedpol-biometric-design-comparison",
+      "week": 12
+    },
+    {
+      "id": "top-341641e0",
+      "keyword": "proforma invoice for institutional document procurement",
+      "secondaryKeywords": [
+        "b2b specimen proforma",
+        "eu compliance procurement"
+      ],
+      "intent": "informational",
+      "contentType": "How-To & Technical Explainer",
+      "workingTitle": "Complete Technical Guide to Proforma Invoice For Institutional Document Procurement",
+      "angle": "Step-by-step physical, optical, and electronic inspection criteria.",
+      "questionsToAnswer": [
+        "What standards govern proforma invoice for institutional document procurement?",
+        "How do EU compliance teams verify proforma invoice for institutional document procurement?",
+        "What documentation is required for proforma invoice for institutional document procurement?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-03-03",
+      "url": "/blog/proforma-invoice-for-institutional-document-procurement-informational",
+      "week": 11
+    },
+    {
+      "id": "top-d6f48f44",
+      "keyword": "proforma invoice for institutional document procurement",
+      "secondaryKeywords": [
+        "b2b specimen proforma",
+        "eu compliance procurement"
+      ],
+      "intent": "commercial",
+      "contentType": "Procurement & Specification Guide",
+      "workingTitle": "Institutional Procurement & Specifications: Proforma Invoice For Institutional Document Procurement",
+      "angle": "Compliance team sourcing, bulk tier options, and dossier preparation.",
+      "questionsToAnswer": [
+        "What standards govern proforma invoice for institutional document procurement?",
+        "How do EU compliance teams verify proforma invoice for institutional document procurement?",
+        "What documentation is required for proforma invoice for institutional document procurement?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-03-01",
+      "url": "/blog/proforma-invoice-for-institutional-document-procurement-commercial",
+      "week": 11
+    },
+    {
+      "id": "top-4fdf946f",
+      "keyword": "proforma invoice for institutional document procurement",
+      "secondaryKeywords": [
+        "b2b specimen proforma",
+        "eu compliance procurement"
+      ],
+      "intent": "comparison",
+      "contentType": "Comparison & FAQ Breakdown",
+      "workingTitle": "Proforma Invoice For Institutional Document Procurement: Standards Comparison & Key FAQs",
+      "angle": "Side-by-side regulatory alignment and common inspection questions.",
+      "questionsToAnswer": [
+        "What standards govern proforma invoice for institutional document procurement?",
+        "How do EU compliance teams verify proforma invoice for institutional document procurement?",
+        "What documentation is required for proforma invoice for institutional document procurement?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 8,
+      "status": "scheduled",
+      "publishAt": "2027-03-05",
+      "url": "/blog/proforma-invoice-for-institutional-document-procurement-comparison",
+      "week": 11
+    }
+  ]
+}

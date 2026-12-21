@@ -1,0 +1,42 @@
+name: Auto Blog Engine (3x Weekly)
+
+on:
+  schedule:
+    # Weekly planner refresh: Sunday 06:00 UTC
+    - cron: '0 6 * * 0'
+    # Publish slots: Mon / Wed / Fri 08:00 UTC (09:00 CET)
+    - cron: '0 8 * * 1,3,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-blog:
+    runs-on: ubuntu-latest
+    if: vars.BLOG_AUTOMATION_ENABLED != 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Run 12-week planner
+        run: npm run blog:plan
+      - name: Generate and publish scheduled post (Mon/Wed/Fri or manual)
+        if: github.event.schedule != '0 6 * * 0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+        run: npm run blog:publish
+      - name: Verify Phase 3 compliance & TypeScript
+        run: |
+          npx tsx scripts/test-phase3-compliance.ts
+          npm run lint
+      - name: Commit & push new post and calendar
+        run: |
+          git config user.name "eudossier-auto-blog[bot]"
+          git config user.email "bot@eudossier.eu"
+          git add seo/ CONTENT_CALENDAR.md src/data/autoBlogPosts.json public/sitemap.xml public/rss.xml public/blog/ || true
+          git diff --cached --quiet || (git commit -m "chore(blog): automated schedule & content calendar update" && git push)

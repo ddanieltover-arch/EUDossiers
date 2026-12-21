@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "Europe/Berlin",
+  "generateLeadDays": 2,
+  "requireApproval": false,
+  "minWords": 1200,
+  "maxWords": 2000,
+  "refreshAfterDays": 270,
+  "languages": ["en"],
+  "author": {
+    "name": "Dr. Jean-Marc Laurent",
+    "role": "Senior EU Regulatory Analyst"
+  },
+  "llmProvider": "gemini",
+  "llmModel": "gemini-2.5-flash",
+  "imageProvider": "gemini",
+  "maxPostsPerRun": 1,
+  "weeklyTokenCap": 150000,
+  "weeklyImageCap": 9,
+  "discloseAiAssistance": true
+}

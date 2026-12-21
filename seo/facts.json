@@ -1,0 +1,23 @@
+{
+  "brand": "Eudossier",
+  "domain": "https://eudossier.eu",
+  "office": "Friedrichstraße 123, 10117 Berlin, Germany (EU)",
+  "contactEmail": "info@eudossier.eu",
+  "hubs": ["Frankfurt Hub (DE-01)", "Amsterdam Logistics (NL-02)", "Lyon Hub (FR-03)"],
+  "wholesale": {
+    "moq": 6,
+    "maxDiscountPercent": 30,
+    "freeShippingTier": "Bulk 3 (25+ units)",
+    "proformaValidityDays": 7
+  },
+  "compliancePolicy": {
+    "restrictedProductsCount": 28,
+    "note": "All 28 commercial catalogue items are currently under Phase 3 compliance review; automated checkout is paused while direct quotation via Proforma Invoice, Email, or WhatsApp remains available."
+  },
+  "verifiedRegulations": [
+    "Regulation (EU) 2019/1157 on strengthening the security of identity cards of Union citizens",
+    "ICAO Doc 9303 Machine Readable Travel Documents",
+    "Directive 2006/126/EC on driving licences",
+    "Regulation (EU) 2016/679 (GDPR)"
+  ]
+}

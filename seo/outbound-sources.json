@@ -1,0 +1,9 @@
+{
+  "sources": [
+    { "title": "PRADO — Public Register of Authentic Travel and Identity Documents Online", "url": "https://www.consilium.europa.eu/prado/en/prado-start-page.html", "authority": "Council of the European Union" },
+    { "title": "ICAO Doc 9303 — Machine Readable Travel Documents", "url": "https://www.icao.int/publications/pages/publication.aspx?docnum=9303", "authority": "International Civil Aviation Organization" },
+    { "title": "EUR-Lex — Regulation (EU) 2019/1157", "url": "https://eur-lex.europa.eu/eli/reg/2019/1157/oj", "authority": "European Union" },
+    { "title": "EUR-Lex — Directive 2006/126/EC on Driving Licences", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0126", "authority": "European Union" },
+    { "title": "EUR-Lex — GDPR (Regulation (EU) 2016/679)", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "authority": "European Union" }
+  ]
+}
