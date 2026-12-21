@@ -22,7 +22,6 @@ import {
   Inbox
 } from 'lucide-react';
 import { QuotationRequest, QuotationStatus } from '../../types';
-import { CONTACT_PHONE_DISPLAY } from '../../brand';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">

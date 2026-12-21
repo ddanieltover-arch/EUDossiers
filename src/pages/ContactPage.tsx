@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Clock, Phone, Send, CheckCircle, Globe, ExternalLink, BookOpen, Compass, MessageSquare } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { SITE_NAME, CONTACT_EMAIL, PRIVACY_EMAIL, ADDRESS_LINE, DOMAIN, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_URL } from '../brand';
+import { SITE_NAME, CONTACT_EMAIL, PRIVACY_EMAIL, ADDRESS_LINE, DOMAIN, WHATSAPP_URL } from '../brand';
 import { openSmartsuppChat, isSmartsuppConfigured } from '../components/SmartsuppWidget';
 import { useSeoMeta } from '../utils/seo';
 
@@ -79,10 +79,7 @@ const ContactPage: React.FC = () => {
             <div className="flex items-start space-x-3">
               <Phone className="w-5 h-5 text-white/90 mt-0.5 shrink-0" />
               <div>
-                <h3 className="font-semibold text-sm">{t('phone')}</h3>
-                <a href={`tel:${CONTACT_PHONE_E164}`} className="text-sm text-white hover:underline">
-                  {CONTACT_PHONE_DISPLAY}
-                </a>
+                <h3 className="font-semibold text-sm">WhatsApp &amp; Live Chat</h3>
                 <p className="text-xs text-white/75 mt-0.5">{t('phoneHours')}</p>
                 <div className="flex flex-wrap items-center gap-2 mt-2">
                   <a
