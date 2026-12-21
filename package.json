@@ -18,7 +18,9 @@
     "blog:generate": "tsx scripts/blog/publish.ts --dry-run",
     "blog:publish": "tsx scripts/blog/publish.ts",
     "blog:check": "tsx scripts/test-auto-blog.ts",
-    "blog:unpublish": "tsx scripts/blog/publish.ts"
+    "blog:unpublish": "tsx scripts/blog/publish.ts",
+    "prices:preview": "tsx scripts/prices/cut-engine.ts",
+    "prices:check": "tsx scripts/test-price-cut.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

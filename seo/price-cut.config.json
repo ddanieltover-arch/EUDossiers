@@ -1,0 +1,26 @@
+{
+  "mode": "permanent",
+  "minPercent": 10,
+  "maxPercent": 15,
+  "stepPercent": 0.5,
+  "distribution": "uniform",
+  "seed": "eudossier-cut-20261221-seed-01",
+  "marginFloorPercent": 10,
+  "assumedCostRatio": 0.55,
+  "rounding": {
+    "strategy": "storeDefault",
+    "endings": [".99", ".00"],
+    "increment": 0
+  },
+  "onSaleProducts": "adjustBoth",
+  "groupBy": "id",
+  "excludeCategories": [],
+  "excludeProducts": [],
+  "minimumPrice": 1,
+  "showPriceDropBadge": false,
+  "showStrikethrough": false,
+  "scheduled": {
+    "start": null,
+    "end": null
+  }
+}
