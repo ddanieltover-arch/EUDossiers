@@ -196,18 +196,30 @@ html.dark {
 .prose-article aside.editorial-note,
 .prose-article .editorial-note {
   background: rgba(245, 158, 11, 0.08);
-  border-left: 3px solid #f59e0b;
+  border-left: 3px solid #d97706;
   border-radius: 0.75rem;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
   font-size: 0.8125rem;
   line-height: 1.6;
-  color: #fcd34d;
+  color: #78350f;
 }
 
 .prose-article aside.editorial-note strong,
 .prose-article .editorial-note strong {
-  color: #fef08a;
+  color: #451a03;
+}
+
+.dark .prose-article aside.editorial-note,
+.dark .prose-article .editorial-note {
+  background: rgba(245, 158, 11, 0.12);
+  border-left-color: #f59e0b;
+  color: #fde68a;
+}
+
+.dark .prose-article aside.editorial-note strong,
+.dark .prose-article .editorial-note strong {
+  color: #fef3c7;
 }
 
 .prose-article nav[aria-label="Sommaire"] {

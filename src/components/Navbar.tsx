@@ -4,7 +4,6 @@ import {
   ShieldCheck, 
   Globe, 
   Store, 
-  Search,
   Sun,
   Moon,
   Mail,
@@ -24,8 +23,6 @@ export const Navbar: React.FC = () => {
   const { 
     cart, 
     setIsLanguageModalOpen,
-    searchQuery,
-    setSearchQuery,
   } = useStore();
 
   const { theme, toggleTheme } = useTheme();
@@ -71,27 +68,6 @@ export const Navbar: React.FC = () => {
               </div>
             </Link>
           </div>
-
-          {isCatalogue && (
-            <div className="hidden md:flex flex-1 max-w-md mx-6 relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
-              <input
-                type="text"
-                placeholder={t('nav.searchPlaceholder')}
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-[var(--color-bg-input)] text-xs text-[var(--color-text-primary)] pl-10 pr-4 py-2 rounded-xl border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-accent-500)] focus:ring-1 focus:ring-[var(--color-accent-500)] placeholder-[var(--color-text-muted)] transition-all shadow-inner"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-                >
-                  {t('nav.clear')}
-                </button>
-              )}
-            </div>
-          )}
 
           <div className="flex items-center space-x-2 sm:space-x-3">
             

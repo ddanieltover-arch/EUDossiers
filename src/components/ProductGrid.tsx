@@ -373,6 +373,27 @@ export const ProductGrid: React.FC = () => {
         </div>
       )}
 
+      <div className="mb-4 relative">
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]" />
+        <input
+          type="search"
+          placeholder={t('nav.searchPlaceholder', { defaultValue: 'Search products by name, SKU, or country...' })}
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.target.value)}
+          aria-label={t('nav.searchPlaceholder', { defaultValue: 'Search products' })}
+          className="w-full min-h-[44px] bg-[var(--color-bg-input)] text-sm text-[var(--color-text-primary)] pl-10 pr-16 py-2.5 rounded-xl border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-accent-500)] focus:ring-1 focus:ring-[var(--color-accent-500)] placeholder-[var(--color-text-muted)] transition-all shadow-xs"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] cursor-pointer"
+          >
+            {t('nav.clear', { defaultValue: 'Clear' })}
+          </button>
+        )}
+      </div>
+
       <div className="mb-6 rounded-2xl border border-[#04928F]/30 bg-[#04928F]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[var(--color-text-primary)]">
           <Layers className="w-4 h-4 text-[#04928F] shrink-0" />

@@ -854,17 +854,42 @@ export const WholesalePage: React.FC = () => {
               </div>
             )}
 
-            {/* Required Action Order: 1. Checkout (primary), 2. Download your invoice, 3. Send invoice by email */}
+            {/* Required Action Order: 1. Get a Quote on WhatsApp (primary), 2. Download your invoice, 3. Send invoice by email */}
             <div className="space-y-2.5">
-              <button
-                type="button"
-                disabled={!isSelectionValid}
-                onClick={handleCheckout}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#04928F] hover:bg-[#037c7a] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>Checkout</span>
-              </button>
+              {isSelectionValid ? (
+                <a
+                  href={`${WHATSAPP_URL}?text=${encodeURIComponent(
+                    [
+                      'Hello Eudossier Wholesale Desk, I would like to request a quote for:',
+                      ...orderCalc.lines.map(
+                        (l) =>
+                          `• ${l.name} (${l.sku}) x${l.quantity} — ${formatCentsEUR(l.unitPriceCents)}/unit (${l.tier.label})`
+                      ),
+                      `Total Units: ${orderCalc.totalUnits}`,
+                      `Estimated Total: ${formatCentsEUR(orderCalc.wholesaleSubtotalCents)} (Saved ${formatCentsEUR(orderCalc.totalSavingsCents)})`,
+                      buyerInfo.company ? `Company: ${buyerInfo.company}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join('\n')
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWholesaleEvent('wholesale_whatsapp_quote', { totalUnits: orderCalc.totalUnits })}
+                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>Get a Quote on WhatsApp</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#25D366] opacity-45 cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md"
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>Get a Quote on WhatsApp</span>
+                </button>
+              )}
 
               <button
                 type="button"
