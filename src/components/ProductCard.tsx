@@ -8,12 +8,20 @@ import { useLocalizedProductName } from '../hooks/useLocalizedProductName';
 import { useLocalizedProductDescription } from '../hooks/useLocalizedProductDescription';
 import { getProductPath } from '../utils/productSlug';
 import { isProductUnderComplianceReview } from '../data/compliancePolicy';
+import { DEFAULT_WHOLESALE_CONFIG } from '../config/wholesaleConfig';
+import {
+  formatCentsEUR,
+  getMaxWholesaleDiscountPercent,
+  getUnitPrice,
+  isProductWholesaleEligible,
+} from '../utils/wholesalePricing';
 
 interface ProductCardProps {
   product: Product;
+  showBulkFromPrice?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, showBulkFromPrice = false }) => {
   const { addToCart, formatPriceEUR, setSearchQuery, openQuoteModal } = useStore();
   const { t } = useTranslation('common');
   const localizedName = useLocalizedProductName(product);
@@ -150,8 +158,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               </span>
             </div>
             <div className="text-xl font-extrabold tracking-tight text-[var(--color-text-primary)] tabular-nums">
-              {priceLabel}
+              {showBulkFromPrice && isProductWholesaleEligible(product) ? (
+                <span>
+                  From {formatCentsEUR(getUnitPrice(product, 100).effectiveUnitCents)}
+                  <span className="text-xs font-medium text-[var(--color-text-muted)]"> / unit</span>
+                </span>
+              ) : (
+                priceLabel
+              )}
             </div>
+            {isProductWholesaleEligible(product) && (
+              <Link
+                to="/wholesale"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-[#04928F] dark:text-emerald-400 bg-[#04928F]/10 border border-[#04928F]/25 px-2 py-0.5 rounded-full hover:bg-[#04928F]/15 transition-colors"
+              >
+                <span>
+                  Buy {DEFAULT_WHOLESALE_CONFIG.globalMoq}+ &amp; save up to {getMaxWholesaleDiscountPercent()}%
+                </span>
+              </Link>
+            )}
           </div>
 
           <p className="text-[10px] leading-snug text-[var(--color-text-muted)]">

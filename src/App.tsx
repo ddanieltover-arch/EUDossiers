@@ -31,6 +31,7 @@ const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const WholesalePage = lazy(() => import('./pages/WholesalePage'));
 
 const RouteLoading: React.FC = () => (
   <div className="min-h-[50vh] flex items-center justify-center">
@@ -70,6 +71,7 @@ const AppContent: React.FC = () => {
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/wholesale" element={<WholesalePage />} />
             <Route path="/admin" element={<AdminLoginPage />} />
             <Route path="/admin/portal" element={<AdminPortalPage />} />
           </Routes>
@@ -221,6 +223,11 @@ const AppContent: React.FC = () => {
                 <li>
                   <Link to="/privacy" className="hover:text-emerald-500 transition-colors">
                     {t('footer.forgotten')}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/wholesale" className="hover:text-[#04928F] transition-colors font-semibold">
+                    Wholesale &amp; Bulk Orders
                   </Link>
                 </li>
                 <li>

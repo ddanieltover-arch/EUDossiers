@@ -12,6 +12,11 @@ import {
 import { EU_COUNTRIES, INITIAL_PRODUCTS } from '../data/mockData';
 import { withLocalCatalogueImages } from '../data/catalogueAssets';
 import { isProductUnderComplianceReview } from '../data/compliancePolicy';
+import {
+  calculateWholesaleOrder,
+  fromCents,
+  WholesaleOrderCalculation,
+} from '../utils/wholesalePricing';
 import { EXPORT_PREFIX } from '../brand';
 
 interface StoreContextType {
@@ -44,6 +49,7 @@ interface StoreContextType {
   // Calculations (EUR transaction base)
   cartSubtotalEUR: number;
   cartTotalEUR: number;
+  wholesaleCalculation: WholesaleOrderCalculation;
 
   // GDPR & Privacy
   gdprPreferences: GDPRPreferences;
@@ -270,11 +276,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const clearCart = () => setCart([]);
 
-  // Cart Calculations (Base EUR)
-  const cartSubtotalEUR = cart.reduce(
-    (sum, item) => sum + item.product.priceEUR * item.quantity,
-    0
-  );
+  // Cart Calculations (Base EUR via centralized wholesale tier engine)
+  const wholesaleCalculation = calculateWholesaleOrder(cart);
+  const cartSubtotalEUR = fromCents(wholesaleCalculation.wholesaleSubtotalCents);
   const cartTotalEUR = cartSubtotalEUR;
 
   // GDPR Actions
@@ -572,6 +576,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setIsCartOpen,
         cartSubtotalEUR,
         cartTotalEUR,
+        wholesaleCalculation,
         gdprPreferences,
         updateGDPRPreferences,
         consentLogs,

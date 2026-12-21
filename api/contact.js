@@ -11426,15 +11426,21 @@ async function sendBrandedEmail(options) {
     return { ok: false, error: "No recipient" };
   }
   try {
-    const sendOnce = async (withAttachments) => client.emails.send({
-      from: getFromAddress(),
-      to,
-      subject: options.subject,
-      html: options.html,
-      text: options.text,
-      replyTo: options.replyTo,
-      attachments: withAttachments && getLogoSrc().attachOgImage ? ogAttachment() : void 0
-    });
+    const sendOnce = async (withOgAttachment) => {
+      const mergedAttachments = [
+        ...withOgAttachment && getLogoSrc().attachOgImage ? ogAttachment() || [] : [],
+        ...options.attachments || []
+      ];
+      return client.emails.send({
+        from: getFromAddress(),
+        to,
+        subject: options.subject,
+        html: options.html,
+        text: options.text,
+        replyTo: options.replyTo,
+        attachments: mergedAttachments.length > 0 ? mergedAttachments : void 0
+      });
+    };
     let { error } = await sendOnce(true);
     if (error && /attach|cid|image|file/i.test(error.message || "")) {
       ({ error } = await sendOnce(false));
@@ -11616,6 +11622,48 @@ async function notifyContactMessage(input) {
     console.warn("Contact acknowledgement email failed:", customerResult.error);
   }
 }
+
+// src/config/wholesaleConfig.ts
+var DEFAULT_WHOLESALE_TIERS = [
+  { id: "retail", label: "Retail", minQty: 1, maxQty: 5, discountPercent: 0 },
+  { id: "bulk-1", label: "Bulk 1", minQty: 6, maxQty: 11, discountPercent: 10 },
+  { id: "bulk-2", label: "Bulk 2", minQty: 12, maxQty: 24, discountPercent: 15, badge: "Most popular" },
+  { id: "bulk-3", label: "Bulk 3", minQty: 25, maxQty: 49, discountPercent: 20 },
+  { id: "bulk-4", label: "Bulk 4", minQty: 50, maxQty: 99, discountPercent: 25 },
+  { id: "bulk-5", label: "Bulk 5", minQty: 100, maxQty: null, discountPercent: 30, badge: "Best value" }
+];
+var DEFAULT_WHOLESALE_CONFIG = {
+  enabled: true,
+  globalMoq: 6,
+  tierCountingMode: "wholeCart",
+  stackWithSale: false,
+  stackWithCoupons: false,
+  minMarginFloorPercent: 10,
+  defaultAssumedCostRatio: 0.55,
+  freeShippingFromTierId: "bulk-3",
+  tiers: DEFAULT_WHOLESALE_TIERS,
+  categoryRules: {},
+  productOverrides: {},
+  excludedProductIds: [],
+  invoice: {
+    enabled: true,
+    prefix: "PI",
+    validityDays: 7,
+    paperSize: "a4",
+    showImages: false,
+    showSku: true,
+    allowSpreadsheetExport: true,
+    emailCopyToStoreDefault: false,
+    rateLimitPerHour: 3,
+    retentionDays: 90,
+    taxOrRegNumber: "",
+    bankInstructions: "",
+    termsText: "This Proforma Invoice is a price quotation and order summary \u2014 it is not a receipt or tax invoice. Prices are valid until the stated expiry date and remain subject to stock availability at checkout."
+  }
+};
+
+// src/server/wholesale-repository.ts
+var memoryConfig = JSON.parse(JSON.stringify(DEFAULT_WHOLESALE_CONFIG));
 
 // src/server/orders-service.ts
 function parseContactPayload(body) {

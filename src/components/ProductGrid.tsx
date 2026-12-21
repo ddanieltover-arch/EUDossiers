@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { Check, RotateCcw, AlertCircle, Search, ShieldCheck, Tag, BookOpen, ExternalLink } from 'lucide-react';
+import { Check, RotateCcw, AlertCircle, Search, ShieldCheck, Tag, BookOpen, ExternalLink, Layers } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from './ProductCard';
@@ -9,6 +9,7 @@ import { getLocalizedProductDescription } from '../data/productDescriptionTransl
 import { BLOG_POSTS } from '../data/blogData';
 import { CONTINENT_COUNTRIES } from '../data/countriesData';
 import { useSeoMeta } from '../utils/seo';
+import { getMaxWholesaleDiscountPercent, isProductWholesaleEligible } from '../utils/wholesalePricing';
 
 const CATEGORIES = [
   'All',
@@ -83,6 +84,7 @@ export const ProductGrid: React.FC = () => {
     showOnlyInStock,
     setShowOnlyInStock
   } = useStore();
+  const [showWholesaleOnly, setShowWholesaleOnly] = useState(false);
 
   // Sanitize malformed search placeholders (GSC: {search_term_string})
   useEffect(() => {
@@ -163,6 +165,7 @@ export const ProductGrid: React.FC = () => {
     if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
     if (selectedOriginCountry !== 'All' && p.originCountry !== selectedOriginCountry) return false;
     if (showOnlyInStock && p.totalStock <= 0) return false;
+    if (showWholesaleOnly && !isProductWholesaleEligible(p)) return false;
     return true;
   });
 
@@ -173,6 +176,7 @@ export const ProductGrid: React.FC = () => {
     setSelectedCategory('All');
     setSelectedOriginCountry('All');
     setShowOnlyInStock(false);
+    setShowWholesaleOnly(false);
   };
 
   const activeCategoryDesc = selectedCategory !== 'All' ? CATEGORY_DESCRIPTIONS[selectedCategory] : null;
@@ -261,7 +265,19 @@ export const ProductGrid: React.FC = () => {
               <span>{t('catalogue:inStockOnly')}</span>
             </button>
 
-            {(selectedCategory !== 'All' || selectedOriginCountry !== 'All' || showOnlyInStock || searchQuery) && (
+            <button
+              type="button"
+              onClick={() => setShowWholesaleOnly(!showWholesaleOnly)}
+              className={`flex items-center space-x-1.5 px-3 py-2 rounded-xl border font-medium transition-all cursor-pointer ${showWholesaleOnly
+                ? 'bg-[#04928F]/15 border-[#04928F] text-[#04928F] dark:text-emerald-300'
+                : 'bg-[var(--color-bg-input)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+                }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Wholesale / Bulk</span>
+            </button>
+
+            {(selectedCategory !== 'All' || selectedOriginCountry !== 'All' || showOnlyInStock || showWholesaleOnly || searchQuery) && (
               <button
                 onClick={resetFilters}
                 className="flex items-center space-x-1 bg-[var(--color-bg-input)] hover:bg-[var(--color-bg-card-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] px-3 py-2 rounded-xl border border-[var(--color-border)] transition-colors"
@@ -357,6 +373,21 @@ export const ProductGrid: React.FC = () => {
         </div>
       )}
 
+      <div className="mb-6 rounded-2xl border border-[#04928F]/30 bg-[#04928F]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[var(--color-text-primary)]">
+          <Layers className="w-4 h-4 text-[#04928F] shrink-0" />
+          <span>
+            Buying in bulk? Save up to {getMaxWholesaleDiscountPercent()}% per unit with tiered wholesale pricing &amp; instant Proforma Invoices.
+          </span>
+        </div>
+        <Link
+          to="/wholesale"
+          className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-[#04928F] hover:bg-[#037c7a] text-white text-xs font-bold whitespace-nowrap transition-colors"
+        >
+          See wholesale pricing →
+        </Link>
+      </div>
+
       {isLoadingProducts ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-pulse">
           {[1, 2, 3, 4].map(i => (
@@ -380,7 +411,7 @@ export const ProductGrid: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredProducts.map(product => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} showBulkFromPrice={showWholesaleOnly} />
           ))}
         </div>
       )}

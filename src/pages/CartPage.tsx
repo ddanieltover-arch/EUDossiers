@@ -16,6 +16,7 @@ const CartPage: React.FC = () => {
     formatPriceEUR,
     cartSubtotalEUR,
     cartTotalEUR,
+    wholesaleCalculation,
   } = useStore();
   const { t, i18n } = useTranslation('cart');
   const { t: tc } = useTranslation('common');
@@ -70,9 +71,20 @@ const CartPage: React.FC = () => {
                 <div className="text-[11px] text-[var(--color-text-muted)]">
                   {item.product.originFlag} {item.product.originCountry} · SKU: {item.product.sku}
                 </div>
-                <div className="text-xs font-semibold text-[var(--color-text-secondary)]">
-                  {formatPriceEUR(item.product.priceEUR)} each
-                </div>
+                {(() => {
+                  const line = wholesaleCalculation.lines.find(l => l.productId === item.product.id);
+                  const unitEUR = line ? line.unitPriceCents / 100 : item.product.priceEUR;
+                  return (
+                    <div className="text-xs font-semibold text-[var(--color-text-secondary)] flex flex-wrap items-center gap-2">
+                      <span>{formatPriceEUR(unitEUR)} each</span>
+                      {line && line.discountPercent > 0 && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                          {line.tier.label} (-{line.discountPercent}%)
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
 
               <div className="flex items-center bg-[var(--color-bg-tertiary)] rounded-xl border border-[var(--color-border)] p-1">
@@ -82,7 +94,11 @@ const CartPage: React.FC = () => {
               </div>
 
               <div className="text-right shrink-0">
-                <div className="font-extrabold text-sm text-[var(--color-text-primary)]">{formatPriceEUR(item.product.priceEUR * item.quantity)}</div>
+                {(() => {
+                  const line = wholesaleCalculation.lines.find(l => l.productId === item.product.id);
+                  const lineTotalEUR = line ? line.lineTotalCents / 100 : item.product.priceEUR * item.quantity;
+                  return <div className="font-extrabold text-sm text-[var(--color-text-primary)]">{formatPriceEUR(lineTotalEUR)}</div>;
+                })()}
               </div>
 
               <button onClick={() => removeFromCart(item.product.id)} className="text-[var(--color-text-muted)] hover:text-rose-500 p-1.5 rounded-lg transition-colors shrink-0" title={t('remove')}>
@@ -101,11 +117,27 @@ const CartPage: React.FC = () => {
                 <span>{t('subtotal')}</span>
                 <span className="text-[var(--color-text-secondary)] font-medium">{formatPriceEUR(cartSubtotalEUR)}</span>
               </div>
+              {wholesaleCalculation.totalSavingsCents > 0 && (
+                <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span>Bulk Tier Savings ({wholesaleCalculation.activeTierLabel})</span>
+                  <span>-{formatPriceEUR(wholesaleCalculation.totalSavingsCents / 100)}</span>
+                </div>
+              )}
               <div className="flex justify-between items-baseline pt-3 border-t border-[var(--color-border)] font-bold">
                 <span className="text-[var(--color-text-primary)] text-sm">{t('total')}</span>
                 <span className="text-lg text-[var(--color-text-primary)] font-black">{formatPriceEUR(cartTotalEUR)}</span>
               </div>
             </div>
+
+            {wholesaleCalculation.nextTierNudge && (
+              <div className="rounded-xl bg-[#04928F]/10 border border-[#04928F]/25 p-3 text-xs text-[var(--color-text-primary)]">
+                Add <strong>{wholesaleCalculation.nextTierNudge.unitsNeeded} more</strong> to reach{' '}
+                <strong>{wholesaleCalculation.nextTierNudge.nextTier.label} (-{wholesaleCalculation.nextTierNudge.discountPercent}%)</strong>.{' '}
+                <Link to="/wholesale" className="text-[#04928F] font-bold hover:underline">
+                  Open Bulk Builder →
+                </Link>
+              </div>
+            )}
 
             {cart.some(item => isProductUnderComplianceReview(item.product)) ? (
               <div className="space-y-2">

@@ -8,6 +8,9 @@ const jobs = [
   { entry: 'src/functions/orders/[id].ts', outfile: 'api/orders/[id].js' },
   { entry: 'src/functions/products/index.ts', outfile: 'api/products/index.js' },
   { entry: 'src/functions/products/[id].ts', outfile: 'api/products/[id].js' },
+  { entry: 'src/functions/wholesale/invoice.ts', outfile: 'api/wholesale/invoice.js' },
+  { entry: 'src/functions/wholesale/inquiry.ts', outfile: 'api/wholesale/inquiry.js' },
+  { entry: 'src/functions/wholesale/settings.ts', outfile: 'api/wholesale/settings.js' },
 ];
 
 for (const job of jobs) {

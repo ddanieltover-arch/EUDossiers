@@ -3,6 +3,8 @@ import { applyStockChange, getProductById } from './products-repository';
 import { getOrderById, insertOrder, updateOrderById } from './orders-repository';
 import { notifyOrderPlaced, notifyOrderUpdated } from './email/notifications';
 import { isProductUnderComplianceReview } from '../data/compliancePolicy';
+import { calculateWholesaleOrder, fromCents } from '../utils/wholesalePricing';
+import { getWholesaleConfig } from './wholesale-repository';
 
 export type CreateOrderInput = {
   customerName: string;
@@ -70,6 +72,38 @@ export async function createCheckoutOrder(
     }
   }
 
+  // Server-side wholesale tier recomputation (never trust client-submitted prices)
+  const resolvedProducts: Array<{ product: NonNullable<Awaited<ReturnType<typeof getProductById>>>; quantity: number }> = [];
+  for (const item of input.items) {
+    const prod = await getProductById(item.productId).catch(() => null);
+    if (prod) {
+      resolvedProducts.push({ product: prod, quantity: item.quantity });
+    }
+  }
+
+  let verifiedItems = input.items;
+  let verifiedSubtotalEUR = input.subtotalEUR;
+  if (resolvedProducts.length === input.items.length && resolvedProducts.length > 0) {
+    const wholesaleConfig = await getWholesaleConfig().catch(() => undefined);
+    const calc = calculateWholesaleOrder(resolvedProducts, wholesaleConfig);
+    verifiedItems = input.items.map((item) => {
+      const line = calc.lines.find((l) => l.productId === item.productId);
+      if (!line) return item;
+      return {
+        ...item,
+        unitPriceEUR: fromCents(line.unitPriceCents),
+        totalPriceEUR: fromCents(line.lineTotalCents),
+      };
+    });
+    verifiedSubtotalEUR = fromCents(calc.wholesaleSubtotalCents);
+  }
+  const verifiedCryptoDiscountEUR =
+    input.paymentMethod === 'crypto' ? Math.round(verifiedSubtotalEUR * 0.05 * 100) / 100 : 0;
+  const verifiedTotalEUR = Math.max(
+    0,
+    Math.round((verifiedSubtotalEUR + input.vatAmountEUR + input.shippingFeeEUR - verifiedCryptoDiscountEUR) * 100) / 100
+  );
+
   const order: Order = {
     id: `EU-ORD-${Math.floor(10000 + Math.random() * 90000)}`,
     customerName: input.customerName,
@@ -78,13 +112,13 @@ export async function createCheckoutOrder(
     customerAddress: input.customerAddress || '',
     destinationCountry: input.destinationCountry,
     paymentMethod: input.paymentMethod === 'crypto' ? 'crypto' : 'bank',
-    items: input.items,
-    subtotalEUR: input.subtotalEUR,
+    items: verifiedItems,
+    subtotalEUR: verifiedSubtotalEUR,
     vatAmountEUR: input.vatAmountEUR,
     vatRate: input.vatRate,
     shippingFeeEUR: input.shippingFeeEUR,
-    cryptoDiscountEUR: typeof input.cryptoDiscountEUR === 'number' ? input.cryptoDiscountEUR : 0,
-    totalEUR: input.totalEUR,
+    cryptoDiscountEUR: verifiedCryptoDiscountEUR,
+    totalEUR: verifiedTotalEUR,
     paidCurrency: input.paidCurrency || 'EUR',
     paidCurrencySymbol: input.paidCurrencySymbol || '€',
     paidAmountConverted: input.paidAmountConverted || input.totalEUR,

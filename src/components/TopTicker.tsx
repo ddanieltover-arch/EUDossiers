@@ -1,6 +1,8 @@
-import React from 'react';
-import { ShieldCheck, Zap, Euro, Truck } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShieldCheck, Zap, Euro, Truck, Layers, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { getMaxWholesaleDiscountPercent } from '../utils/wholesalePricing';
 
 const TickerContent: React.FC = () => {
   const { t } = useTranslation('home');
@@ -37,12 +39,47 @@ const TickerContent: React.FC = () => {
 };
 
 export const TopTicker: React.FC = () => {
+  const [bannerDismissed, setBannerDismissed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('eudossier-wholesale-banner-dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const dismissBanner = () => {
+    setBannerDismissed(true);
+    try {
+      localStorage.setItem('eudossier-wholesale-banner-dismissed', '1');
+    } catch {
+      // ignore
+    }
+  };
+
   return (
-    <div className="bg-gradient-to-r from-[var(--color-ink-950)] via-[var(--color-accent-800)]/80 to-[var(--color-ink-950)] border-b border-[var(--color-accent-800)]/40 text-[11px] font-medium text-slate-300 py-1.5 overflow-hidden shadow-inner">
-      <div className="flex animate-ticker whitespace-nowrap hover:[animation-play-state:paused]">
-        <TickerContent />
-        <TickerContent />
+    <>
+      {!bannerDismissed && (
+        <div className="bg-[#04928F] text-white text-xs py-1.5 px-4 flex items-center justify-center gap-3 relative">
+          <Link to="/wholesale" className="inline-flex items-center gap-1.5 font-semibold hover:underline">
+            <Layers className="w-3.5 h-3.5 shrink-0" />
+            <span>Bulk orders? Save up to {getMaxWholesaleDiscountPercent()}% per unit →</span>
+          </Link>
+          <button
+            type="button"
+            onClick={dismissBanner}
+            aria-label="Dismiss wholesale announcement"
+            className="absolute right-3 p-1 rounded hover:bg-white/15 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+      <div className="bg-gradient-to-r from-[var(--color-ink-950)] via-[var(--color-accent-800)]/80 to-[var(--color-ink-950)] border-b border-[var(--color-accent-800)]/40 text-[11px] font-medium text-slate-300 py-1.5 overflow-hidden shadow-inner">
+        <div className="flex animate-ticker whitespace-nowrap hover:[animation-play-state:paused]">
+          <TickerContent />
+          <TickerContent />
+        </div>
       </div>
-    </div>
+    </>
   );
 };

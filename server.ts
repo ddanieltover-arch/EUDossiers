@@ -33,6 +33,9 @@ import {
 } from './src/server/orders-service';
 import { notifyAdminGdpr, notifyContactMessage } from './src/server/email/notifications';
 import { ensureContactTable, listContactMessages, updateContactMessageStatus, deleteContactMessageById } from './src/server/contact-repository';
+import { handleWholesaleInvoiceRequest } from './src/functions/wholesale/invoice';
+import { handleWholesaleInquiryRequest } from './src/functions/wholesale/inquiry';
+import { handleWholesaleSettingsRequest } from './src/functions/wholesale/settings';
 
 // In-memory data store for server session persistence (non-catalogue)
 let stockAdjustmentsStore: StockAdjustment[] = [...INITIAL_STOCK_ADJUSTMENTS];
@@ -467,6 +470,25 @@ async function startServer() {
       supportedCurrencies: SUPPORTED_CURRENCIES,
       lastUpdated: new Date().toISOString(),
     });
+  });
+
+  // 6. WHOLESALE & PROFORMA INVOICES
+  app.all('/api/wholesale/invoice', async (req: Request, res: Response) => {
+    const result = await handleWholesaleInvoiceRequest(req, req.body);
+    if (result.headers) {
+      Object.entries(result.headers).forEach(([k, v]) => res.setHeader(k, v));
+    }
+    res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/wholesale/inquiry', async (req: Request, res: Response) => {
+    const result = await handleWholesaleInquiryRequest(req, req.body);
+    res.status(result.status).json(result.body);
+  });
+
+  app.all('/api/wholesale/settings', async (req: Request, res: Response) => {
+    const result = await handleWholesaleSettingsRequest(req, req.body);
+    res.status(result.status).json(result.body);
   });
 
   app.get('/api/vat', (req: Request, res: Response) => {

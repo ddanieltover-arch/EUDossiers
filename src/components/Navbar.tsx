@@ -8,7 +8,8 @@ import {
   Sun,
   Moon,
   Mail,
-  BookOpen
+  BookOpen,
+  Layers
 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,7 @@ export const Navbar: React.FC = () => {
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const isCatalogue = location.pathname.startsWith('/catalogue');
   const isHome = location.pathname === '/';
+  const isWholesale = location.pathname.startsWith('/wholesale');
   const isBlog = location.pathname.startsWith('/blog');
   const isContact = location.pathname === '/contact';
 
@@ -110,6 +112,22 @@ export const Navbar: React.FC = () => {
               >
                 <Store className="w-3.5 h-3.5" />
                 <span>{t('nav.catalogue')}</span>
+              </Link>
+              <Link
+                to="/wholesale"
+                onClick={() => {
+                  try {
+                    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'wholesale_nav_click', { location: 'navbar' });
+                  } catch {}
+                }}
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  isWholesale
+                    ? 'bg-[#04928F] text-white shadow-sm'
+                    : 'bg-[#04928F]/10 text-[#04928F] dark:text-emerald-300 border border-[#04928F]/25 hover:bg-[#04928F]/20'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Wholesale</span>
               </Link>
               <Link
                 to="/blog"

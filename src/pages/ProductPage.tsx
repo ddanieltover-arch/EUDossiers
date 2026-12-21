@@ -10,6 +10,14 @@ import { findProductBySlugOrId, getProductPath, getProductSlug } from '../utils/
 import { BLOG_POSTS } from '../data/blogData';
 import { setCanonical, setMetaDescription, setRobots } from '../utils/seo';
 import { isProductUnderComplianceReview } from '../data/compliancePolicy';
+import {
+  formatCentsEUR,
+  getLineTotal,
+  getNextTier,
+  getTiers,
+  getUnitPrice,
+  isProductWholesaleEligible,
+} from '../utils/wholesalePricing';
 
 const ProductPage: React.FC = () => {
   const { productSlug } = useParams<{ productSlug: string }>();
@@ -431,6 +439,69 @@ const ProductPage: React.FC = () => {
                 {isOutOfStock ? 'Currently Out of Stock' : `${product.totalStock} units in stock`}
               </div>
             </div>
+            {isProductWholesaleEligible(product) && (
+              <div className="mt-4 pt-4 border-t border-[var(--color-border)] space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#04928F]">
+                    Wholesale &amp; Bulk Tiers
+                  </span>
+                  <Link
+                    to="/wholesale"
+                    className="text-[11px] font-semibold text-[#04928F] hover:underline"
+                  >
+                    Request custom quote for 500+ units →
+                  </Link>
+                </div>
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                  {getTiers(product).map((tier) => {
+                    const resolved = getUnitPrice(product, tier.minQty);
+                    const isActive =
+                      quantity >= tier.minQty && (tier.maxQty === null || quantity <= tier.maxQty);
+                    return (
+                      <button
+                        key={tier.id}
+                        type="button"
+                        onClick={() => setQuantity(Math.min(product.totalStock || tier.minQty, tier.minQty))}
+                        className={`rounded-xl p-2 border text-left transition-all cursor-pointer ${
+                          isActive
+                            ? 'border-[#04928F] bg-[#04928F]/10'
+                            : 'border-[var(--color-border)] bg-[var(--color-bg-tertiary)] hover:border-[#04928F]/50'
+                        }`}
+                      >
+                        <div className="text-[10px] font-bold text-[var(--color-text-muted)]">
+                          {tier.maxQty ? `${tier.minQty}–${tier.maxQty}` : `${tier.minQty}+`}
+                        </div>
+                        <div className="text-xs font-extrabold text-[var(--color-text-primary)]">
+                          {formatCentsEUR(resolved.effectiveUnitCents)}
+                        </div>
+                        <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                          {tier.discountPercent > 0 ? `-${tier.discountPercent}%` : 'Base'}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                {(() => {
+                  const next = getNextTier(product, quantity);
+                  const totalCents = getLineTotal(product, quantity);
+                  const unitResolved = getUnitPrice(product, quantity);
+                  return (
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] bg-[var(--color-bg-tertiary)] rounded-xl px-3 py-2 border border-[var(--color-border)]">
+                      <span className="text-[var(--color-text-primary)] font-semibold">
+                        {quantity} {quantity === 1 ? 'unit' : 'units'}:{' '}
+                        <strong className="text-[#04928F]">{formatCentsEUR(totalCents)}</strong>{' '}
+                        ({formatCentsEUR(unitResolved.effectiveUnitCents)}/unit)
+                      </span>
+                      {next && (
+                        <span className="text-amber-600 dark:text-amber-400 font-medium">
+                          Add {next.unitsNeeded} more for {next.discountPercent}% off
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
           </div>
 
           <div className="space-y-4 pt-4 border-t border-[var(--color-border)]">

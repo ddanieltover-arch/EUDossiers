@@ -12358,15 +12358,21 @@ async function sendBrandedEmail(options) {
     return { ok: false, error: "No recipient" };
   }
   try {
-    const sendOnce = async (withAttachments) => client.emails.send({
-      from: getFromAddress(),
-      to,
-      subject: options.subject,
-      html: options.html,
-      text: options.text,
-      replyTo: options.replyTo,
-      attachments: withAttachments && getLogoSrc().attachOgImage ? ogAttachment() : void 0
-    });
+    const sendOnce = async (withOgAttachment) => {
+      const mergedAttachments = [
+        ...withOgAttachment && getLogoSrc().attachOgImage ? ogAttachment() || [] : [],
+        ...options.attachments || []
+      ];
+      return client.emails.send({
+        from: getFromAddress(),
+        to,
+        subject: options.subject,
+        html: options.html,
+        text: options.text,
+        replyTo: options.replyTo,
+        attachments: mergedAttachments.length > 0 ? mergedAttachments : void 0
+      });
+    };
     let { error } = await sendOnce(true);
     if (error && /attach|cid|image|file/i.test(error.message || "")) {
       ({ error } = await sendOnce(false));
@@ -12636,6 +12642,291 @@ async function notifyOrderUpdated(order, previousStatus) {
   }
 }
 
+// src/config/wholesaleConfig.ts
+var DEFAULT_WHOLESALE_TIERS = [
+  { id: "retail", label: "Retail", minQty: 1, maxQty: 5, discountPercent: 0 },
+  { id: "bulk-1", label: "Bulk 1", minQty: 6, maxQty: 11, discountPercent: 10 },
+  { id: "bulk-2", label: "Bulk 2", minQty: 12, maxQty: 24, discountPercent: 15, badge: "Most popular" },
+  { id: "bulk-3", label: "Bulk 3", minQty: 25, maxQty: 49, discountPercent: 20 },
+  { id: "bulk-4", label: "Bulk 4", minQty: 50, maxQty: 99, discountPercent: 25 },
+  { id: "bulk-5", label: "Bulk 5", minQty: 100, maxQty: null, discountPercent: 30, badge: "Best value" }
+];
+var DEFAULT_WHOLESALE_CONFIG = {
+  enabled: true,
+  globalMoq: 6,
+  tierCountingMode: "wholeCart",
+  stackWithSale: false,
+  stackWithCoupons: false,
+  minMarginFloorPercent: 10,
+  defaultAssumedCostRatio: 0.55,
+  freeShippingFromTierId: "bulk-3",
+  tiers: DEFAULT_WHOLESALE_TIERS,
+  categoryRules: {},
+  productOverrides: {},
+  excludedProductIds: [],
+  invoice: {
+    enabled: true,
+    prefix: "PI",
+    validityDays: 7,
+    paperSize: "a4",
+    showImages: false,
+    showSku: true,
+    allowSpreadsheetExport: true,
+    emailCopyToStoreDefault: false,
+    rateLimitPerHour: 3,
+    retentionDays: 90,
+    taxOrRegNumber: "",
+    bankInstructions: "",
+    termsText: "This Proforma Invoice is a price quotation and order summary \u2014 it is not a receipt or tax invoice. Prices are valid until the stated expiry date and remain subject to stock availability at checkout."
+  }
+};
+
+// src/utils/wholesalePricing.ts
+function toCents(amountEUR) {
+  if (!Number.isFinite(amountEUR) || amountEUR < 0) return 0;
+  return Math.round(amountEUR * 100);
+}
+function fromCents(cents) {
+  return Math.round(cents) / 100;
+}
+function isProductWholesaleEligible(product, config2 = DEFAULT_WHOLESALE_CONFIG) {
+  if (!config2.enabled) return false;
+  if (config2.excludedProductIds.includes(product.id)) return false;
+  if (config2.productOverrides[product.id]?.excluded) return false;
+  return true;
+}
+function getTiers(product, config2 = DEFAULT_WHOLESALE_CONFIG) {
+  if (!isProductWholesaleEligible(product, config2)) {
+    return [config2.tiers[0]];
+  }
+  const override = config2.productOverrides[product.id];
+  const rawTiers = override?.tiers || config2.categoryRules[product.category] || config2.tiers;
+  const baseRetailCents = toCents(
+    config2.stackWithSale ? product.priceEUR : product.originalPriceEUR && product.originalPriceEUR > product.priceEUR ? product.originalPriceEUR : product.priceEUR
+  );
+  const costCents = override?.costCents ?? Math.round(baseRetailCents * config2.defaultAssumedCostRatio);
+  const minAllowedUnitCents = costCents > 0 ? Math.ceil(costCents / (1 - config2.minMarginFloorPercent / 100)) : 0;
+  return rawTiers.map((tier) => {
+    const rawTierUnitCents = Math.round(
+      baseRetailCents * (100 - tier.discountPercent) / 100
+    );
+    if (tier.discountPercent > 0 && rawTierUnitCents < minAllowedUnitCents && baseRetailCents > 0) {
+      const cappedDiscount = Math.max(
+        0,
+        Math.floor((baseRetailCents - minAllowedUnitCents) / baseRetailCents * 100)
+      );
+      return { ...tier, discountPercent: cappedDiscount };
+    }
+    return tier;
+  });
+}
+function getUnitPrice(product, quantity, config2 = DEFAULT_WHOLESALE_CONFIG) {
+  const safeQty = Math.max(1, Math.floor(quantity || 1));
+  const currentSaleCents = toCents(product.priceEUR);
+  const compareRetailCents = toCents(
+    product.originalPriceEUR && product.originalPriceEUR > product.priceEUR ? product.originalPriceEUR : product.priceEUR
+  );
+  const tiers = getTiers(product, config2);
+  const matchedTier = tiers.find(
+    (t) => safeQty >= t.minQty && (t.maxQty === null || safeQty <= t.maxQty)
+  ) || tiers[0];
+  const override = config2.productOverrides[product.id];
+  const fixedMatch = override?.fixedTierPricesCents?.filter((f) => safeQty >= f.minQty).sort((a2, b2) => b2.minQty - a2.minQty)[0];
+  let tierUnitCents;
+  if (fixedMatch) {
+    tierUnitCents = fixedMatch.unitPriceCents;
+  } else {
+    const baseForDiscount = config2.stackWithSale ? currentSaleCents : compareRetailCents;
+    tierUnitCents = Math.round(
+      baseForDiscount * (100 - matchedTier.discountPercent) / 100
+    );
+  }
+  const effectiveUnitCents = config2.stackWithSale ? tierUnitCents : Math.min(tierUnitCents, currentSaleCents);
+  const unitSavingsCents = Math.max(0, currentSaleCents - effectiveUnitCents);
+  const effectiveDiscountPercent = currentSaleCents > 0 ? Math.round((currentSaleCents - effectiveUnitCents) / currentSaleCents * 100) : 0;
+  const costCents = override?.costCents ?? Math.round(compareRetailCents * config2.defaultAssumedCostRatio);
+  const marginPercent = effectiveUnitCents > 0 ? Math.round((effectiveUnitCents - costCents) / effectiveUnitCents * 100) : 0;
+  return {
+    tier: matchedTier,
+    retailUnitCents: currentSaleCents,
+    effectiveUnitCents,
+    unitSavingsCents,
+    discountPercent: Math.max(matchedTier.discountPercent, effectiveDiscountPercent),
+    marginPercent
+  };
+}
+function getNextTier(product, quantity, config2 = DEFAULT_WHOLESALE_CONFIG) {
+  if (!isProductWholesaleEligible(product, config2)) return null;
+  const safeQty = Math.max(0, Math.floor(quantity || 0));
+  const tiers = getTiers(product, config2);
+  const next = tiers.find((t) => t.minQty > safeQty && t.discountPercent > 0);
+  if (!next) return null;
+  const current = getUnitPrice(product, Math.max(1, safeQty), config2);
+  const target = getUnitPrice(product, next.minQty, config2);
+  if (target.effectiveUnitCents >= current.effectiveUnitCents) return null;
+  return {
+    nextTier: next,
+    unitsNeeded: next.minQty - safeQty,
+    nextUnitCents: target.effectiveUnitCents,
+    savingsPerUnitCents: current.effectiveUnitCents - target.effectiveUnitCents,
+    discountPercent: target.discountPercent
+  };
+}
+function calculateWholesaleOrder(items, config2 = DEFAULT_WHOLESALE_CONFIG) {
+  const validItems = items.filter((it2) => it2.quantity > 0);
+  const totalEligibleUnits = validItems.reduce(
+    (sum, it2) => isProductWholesaleEligible(it2.product, config2) ? sum + it2.quantity : sum,
+    0
+  );
+  const categoryTotals = {};
+  for (const it2 of validItems) {
+    if (isProductWholesaleEligible(it2.product, config2)) {
+      categoryTotals[it2.product.category] = (categoryTotals[it2.product.category] || 0) + it2.quantity;
+    }
+  }
+  let retailSubtotalCents = 0;
+  let wholesaleSubtotalCents = 0;
+  let hasStockIssues = false;
+  let highestDiscountPercent = 0;
+  let activeTierLabel = "Retail";
+  let activeTierId = "retail";
+  const lines = validItems.map(({ product, quantity }) => {
+    const qty = Math.max(1, Math.floor(quantity));
+    const eligible = isProductWholesaleEligible(product, config2);
+    let countingQty = qty;
+    if (eligible) {
+      if (config2.tierCountingMode === "wholeCart") {
+        countingQty = totalEligibleUnits;
+      } else if (config2.tierCountingMode === "perCategory") {
+        countingQty = categoryTotals[product.category] || qty;
+      }
+    }
+    const resolved = getUnitPrice(product, countingQty, config2);
+    const lineRetailTotalCents = resolved.retailUnitCents * qty;
+    const lineTotalCents = resolved.effectiveUnitCents * qty;
+    const lineSavingsCents = Math.max(0, lineRetailTotalCents - lineTotalCents);
+    const exceedsStock = qty > product.totalStock;
+    if (exceedsStock) hasStockIssues = true;
+    if (resolved.discountPercent >= highestDiscountPercent) {
+      highestDiscountPercent = resolved.discountPercent;
+      activeTierLabel = resolved.tier.label;
+      activeTierId = resolved.tier.id;
+    }
+    retailSubtotalCents += lineRetailTotalCents;
+    wholesaleSubtotalCents += lineTotalCents;
+    return {
+      productId: product.id,
+      sku: product.sku,
+      name: product.name,
+      category: product.category,
+      originCountry: product.originCountry,
+      weightKg: product.weightKg,
+      quantity: qty,
+      countingQuantity: countingQty,
+      tier: resolved.tier,
+      retailUnitCents: resolved.retailUnitCents,
+      unitPriceCents: resolved.effectiveUnitCents,
+      unitSavingsCents: resolved.unitSavingsCents,
+      discountPercent: resolved.discountPercent,
+      lineRetailTotalCents,
+      lineTotalCents,
+      lineSavingsCents,
+      exceedsStock,
+      availableStock: product.totalStock
+    };
+  });
+  const totalUnits = validItems.reduce((sum, it2) => sum + it2.quantity, 0);
+  const totalSavingsCents = Math.max(0, retailSubtotalCents - wholesaleSubtotalCents);
+  const qualifiesForMoq = totalEligibleUnits >= config2.globalMoq;
+  const freeShippingMinQty = config2.freeShippingFromTierId ? config2.tiers.find((t) => t.id === config2.freeShippingFromTierId)?.minQty ?? Infinity : Infinity;
+  const qualifiesForFreeBulkShipping = totalEligibleUnits >= freeShippingMinQty;
+  let nextTierNudge = null;
+  if (config2.tierCountingMode === "wholeCart" && validItems.length > 0) {
+    const sampleEligible = validItems.find(
+      (it2) => isProductWholesaleEligible(it2.product, config2)
+    );
+    if (sampleEligible) {
+      nextTierNudge = getNextTier(sampleEligible.product, totalEligibleUnits, config2);
+    }
+  } else if (validItems.length > 0) {
+    const first = validItems[0];
+    nextTierNudge = getNextTier(first.product, first.quantity, config2);
+  }
+  return {
+    lines,
+    totalUnits,
+    retailSubtotalCents,
+    wholesaleSubtotalCents,
+    totalSavingsCents,
+    activeTierLabel: activeTierId === "retail" && totalUnits === 0 ? "Retail" : activeTierLabel,
+    activeDiscountPercent: highestDiscountPercent,
+    qualifiesForMoq,
+    qualifiesForFreeBulkShipping,
+    nextTierNudge,
+    hasStockIssues
+  };
+}
+
+// src/server/wholesale-repository.ts
+var memoryConfig = JSON.parse(JSON.stringify(DEFAULT_WHOLESALE_CONFIG));
+async function ensureWholesaleTables() {
+  try {
+    const sql = getSql();
+    await sql`
+      CREATE TABLE IF NOT EXISTS wholesale_invoices (
+        id TEXT PRIMARY KEY,
+        invoice_number TEXT NOT NULL UNIQUE,
+        token TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'GENERATED',
+        lines_json JSONB NOT NULL,
+        buyer_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+        retail_subtotal_cents INTEGER NOT NULL,
+        wholesale_subtotal_cents INTEGER NOT NULL,
+        total_savings_cents INTEGER NOT NULL,
+        total_units INTEGER NOT NULL,
+        currency TEXT NOT NULL DEFAULT 'EUR',
+        free_bulk_shipping BOOLEAN NOT NULL DEFAULT FALSE,
+        emailed_to TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        expires_at TIMESTAMPTZ NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS wholesale_settings (
+        id TEXT PRIMARY KEY,
+        config_json JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function getWholesaleConfig() {
+  const dbOk = await ensureWholesaleTables();
+  if (dbOk) {
+    try {
+      const sql = getSql();
+      const rows = await sql`
+        SELECT config_json FROM wholesale_settings WHERE id = 'default' LIMIT 1
+      `;
+      if (rows[0]?.config_json) {
+        memoryConfig = {
+          ...DEFAULT_WHOLESALE_CONFIG,
+          ...rows[0].config_json,
+          invoice: {
+            ...DEFAULT_WHOLESALE_CONFIG.invoice,
+            ...rows[0].config_json.invoice || {}
+          }
+        };
+      }
+    } catch {
+    }
+  }
+  return memoryConfig;
+}
+
 // src/server/orders-service.ts
 async function createCheckoutOrder(input, recordAdjustment) {
   for (const item of input.items) {
@@ -12673,6 +12964,34 @@ async function createCheckoutOrder(input, recordAdjustment) {
       console.error(`Stock deduction failed for ${item.productId}:`, err);
     }
   }
+  const resolvedProducts = [];
+  for (const item of input.items) {
+    const prod = await getProductById(item.productId).catch(() => null);
+    if (prod) {
+      resolvedProducts.push({ product: prod, quantity: item.quantity });
+    }
+  }
+  let verifiedItems = input.items;
+  let verifiedSubtotalEUR = input.subtotalEUR;
+  if (resolvedProducts.length === input.items.length && resolvedProducts.length > 0) {
+    const wholesaleConfig = await getWholesaleConfig().catch(() => void 0);
+    const calc = calculateWholesaleOrder(resolvedProducts, wholesaleConfig);
+    verifiedItems = input.items.map((item) => {
+      const line = calc.lines.find((l) => l.productId === item.productId);
+      if (!line) return item;
+      return {
+        ...item,
+        unitPriceEUR: fromCents(line.unitPriceCents),
+        totalPriceEUR: fromCents(line.lineTotalCents)
+      };
+    });
+    verifiedSubtotalEUR = fromCents(calc.wholesaleSubtotalCents);
+  }
+  const verifiedCryptoDiscountEUR = input.paymentMethod === "crypto" ? Math.round(verifiedSubtotalEUR * 0.05 * 100) / 100 : 0;
+  const verifiedTotalEUR = Math.max(
+    0,
+    Math.round((verifiedSubtotalEUR + input.vatAmountEUR + input.shippingFeeEUR - verifiedCryptoDiscountEUR) * 100) / 100
+  );
   const order = {
     id: `EU-ORD-${Math.floor(1e4 + Math.random() * 9e4)}`,
     customerName: input.customerName,
@@ -12681,13 +13000,13 @@ async function createCheckoutOrder(input, recordAdjustment) {
     customerAddress: input.customerAddress || "",
     destinationCountry: input.destinationCountry,
     paymentMethod: input.paymentMethod === "crypto" ? "crypto" : "bank",
-    items: input.items,
-    subtotalEUR: input.subtotalEUR,
+    items: verifiedItems,
+    subtotalEUR: verifiedSubtotalEUR,
     vatAmountEUR: input.vatAmountEUR,
     vatRate: input.vatRate,
     shippingFeeEUR: input.shippingFeeEUR,
-    cryptoDiscountEUR: typeof input.cryptoDiscountEUR === "number" ? input.cryptoDiscountEUR : 0,
-    totalEUR: input.totalEUR,
+    cryptoDiscountEUR: verifiedCryptoDiscountEUR,
+    totalEUR: verifiedTotalEUR,
     paidCurrency: input.paidCurrency || "EUR",
     paidCurrencySymbol: input.paidCurrencySymbol || "\u20AC",
     paidAmountConverted: input.paidAmountConverted || input.totalEUR,

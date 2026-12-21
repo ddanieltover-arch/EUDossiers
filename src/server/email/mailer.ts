@@ -29,6 +29,7 @@ export async function sendBrandedEmail(options: {
   html: string;
   text: string;
   replyTo?: string;
+  attachments?: Array<{ filename: string; content: Buffer }>;
 }): Promise<{ ok: boolean; error?: string }> {
   const client = getClient();
   if (!client) {
@@ -45,16 +46,21 @@ export async function sendBrandedEmail(options: {
   }
 
   try {
-    const sendOnce = async (withAttachments: boolean) =>
-      client.emails.send({
+    const sendOnce = async (withOgAttachment: boolean) => {
+      const mergedAttachments = [
+        ...(withOgAttachment && getLogoSrc().attachOgImage ? ogAttachment() || [] : []),
+        ...(options.attachments || []),
+      ];
+      return client.emails.send({
         from: getFromAddress(),
         to,
         subject: options.subject,
         html: options.html,
         text: options.text,
         replyTo: options.replyTo,
-        attachments: withAttachments && getLogoSrc().attachOgImage ? ogAttachment() : undefined,
+        attachments: mergedAttachments.length > 0 ? mergedAttachments : undefined,
       });
+    };
 
     let { error } = await sendOnce(true);
     if (error && /attach|cid|image|file/i.test(error.message || '')) {
