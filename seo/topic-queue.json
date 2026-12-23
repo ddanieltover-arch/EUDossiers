@@ -1,6 +1,5 @@
 {
-  "keywordHash": "ebbd278e8af38625a594f10b832243dafbb98297a224b6444c30f4fa58c5f63a",
-  "updatedAt": "2026-12-21T16:25:05.938Z",
+  "updatedAt": "2026-12-23T15:37:43.782Z",
   "topics": [
     {
       "id": "top-f2a2f7d7",
@@ -20,8 +19,8 @@
       ],
       "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
       "priority": 10,
-      "status": "scheduled",
-      "publishAt": "2026-12-23",
+      "status": "published",
+      "publishAt": "2026-12-25",
       "url": "/blog/france-national-id-card-verification-informational",
       "week": 1
     },
@@ -44,7 +43,7 @@
       "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
       "priority": 10,
       "status": "scheduled",
-      "publishAt": "2026-12-21",
+      "publishAt": "2026-12-23",
       "url": "/blog/france-national-id-card-verification-commercial",
       "week": 1
     },
@@ -67,7 +66,7 @@
       "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
       "priority": 10,
       "status": "scheduled",
-      "publishAt": "2026-12-25",
+      "publishAt": "2026-12-28",
       "url": "/blog/france-national-id-card-verification-comparison",
       "week": 1
     },
@@ -90,7 +89,7 @@
       "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
       "priority": 10,
       "status": "scheduled",
-      "publishAt": "2026-12-30",
+      "publishAt": "2027-01-01",
       "url": "/blog/icao-9303-biometric-passport-standards-informational",
       "week": 2
     },
@@ -113,7 +112,7 @@
       "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
       "priority": 10,
       "status": "scheduled",
-      "publishAt": "2026-12-28",
+      "publishAt": "2026-12-30",
       "url": "/blog/icao-9303-biometric-passport-standards-commercial",
       "week": 2
     },
@@ -136,7 +135,7 @@
       "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
       "priority": 10,
       "status": "scheduled",
-      "publishAt": "2027-01-01",
+      "publishAt": "2027-01-04",
       "url": "/blog/icao-9303-biometric-passport-standards-comparison",
       "week": 2
     },
@@ -159,7 +158,7 @@
       "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-06",
+      "publishAt": "2027-01-08",
       "url": "/blog/german-electronic-residence-permit-eat-informational",
       "week": 3
     },
@@ -182,7 +181,7 @@
       "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-04",
+      "publishAt": "2027-01-06",
       "url": "/blog/german-electronic-residence-permit-eat-commercial",
       "week": 3
     },
@@ -205,7 +204,7 @@
       "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-08",
+      "publishAt": "2027-01-11",
       "url": "/blog/german-electronic-residence-permit-eat-comparison",
       "week": 3
     },
@@ -228,7 +227,7 @@
       "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-13",
+      "publishAt": "2027-01-15",
       "url": "/blog/spanish-dni-electronico-4-0-features-informational",
       "week": 4
     },
@@ -251,7 +250,7 @@
       "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-11",
+      "publishAt": "2027-01-13",
       "url": "/blog/spanish-dni-electronico-4-0-features-commercial",
       "week": 4
     },
@@ -274,7 +273,7 @@
       "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-15",
+      "publishAt": "2027-01-18",
       "url": "/blog/spanish-dni-electronico-4-0-features-comparison",
       "week": 4
     },
@@ -297,7 +296,7 @@
       "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-20",
+      "publishAt": "2027-01-22",
       "url": "/blog/italian-cie-3-0-nfc-inspection-informational",
       "week": 5
     },
@@ -320,7 +319,7 @@
       "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-18",
+      "publishAt": "2027-01-20",
       "url": "/blog/italian-cie-3-0-nfc-inspection-commercial",
       "week": 5
     },
@@ -343,7 +342,7 @@
       "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-22",
+      "publishAt": "2027-01-25",
       "url": "/blog/italian-cie-3-0-nfc-inspection-comparison",
       "week": 5
     },
@@ -366,7 +365,7 @@
       "targetPage": "/blog",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-03",
+      "publishAt": "2027-02-05",
       "url": "/blog/eu-regulation-2019-1157-id-card-security-informational",
       "week": 7
     },
@@ -389,7 +388,7 @@
       "targetPage": "/blog",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-01",
+      "publishAt": "2027-02-03",
       "url": "/blog/eu-regulation-2019-1157-id-card-security-commercial",
       "week": 7
     },
@@ -412,7 +411,7 @@
       "targetPage": "/blog",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-05",
+      "publishAt": "2027-02-08",
       "url": "/blog/eu-regulation-2019-1157-id-card-security-comparison",
       "week": 7
     },
@@ -435,7 +434,7 @@
       "targetPage": "/catalogue",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-10",
+      "publishAt": "2027-02-12",
       "url": "/blog/prado-document-verification-database-guide-informational",
       "week": 8
     },
@@ -458,7 +457,7 @@
       "targetPage": "/catalogue",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-08",
+      "publishAt": "2027-02-10",
       "url": "/blog/prado-document-verification-database-guide-commercial",
       "week": 8
     },
@@ -481,7 +480,7 @@
       "targetPage": "/catalogue",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-12",
+      "publishAt": "2027-02-15",
       "url": "/blog/prado-document-verification-database-guide-comparison",
       "week": 8
     },
@@ -504,7 +503,7 @@
       "targetPage": "/wholesale",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-27",
+      "publishAt": "2027-01-29",
       "url": "/blog/wholesale-document-specimens-for-compliance-training-informational",
       "week": 6
     },
@@ -527,7 +526,7 @@
       "targetPage": "/wholesale",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-25",
+      "publishAt": "2027-01-27",
       "url": "/blog/wholesale-document-specimens-for-compliance-training-commercial",
       "week": 6
     },
@@ -550,7 +549,7 @@
       "targetPage": "/wholesale",
       "priority": 9,
       "status": "scheduled",
-      "publishAt": "2027-01-29",
+      "publishAt": "2027-02-01",
       "url": "/blog/wholesale-document-specimens-for-compliance-training-comparison",
       "week": 6
     },
@@ -573,7 +572,7 @@
       "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-17",
+      "publishAt": "2027-02-19",
       "url": "/blog/eu-driving-licence-directive-2006-126-ec-informational",
       "week": 9
     },
@@ -596,7 +595,7 @@
       "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-15",
+      "publishAt": "2027-02-17",
       "url": "/blog/eu-driving-licence-directive-2006-126-ec-commercial",
       "week": 9
     },
@@ -619,7 +618,7 @@
       "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-19",
+      "publishAt": "2027-02-22",
       "url": "/blog/eu-driving-licence-directive-2006-126-ec-comparison",
       "week": 9
     },
@@ -642,7 +641,7 @@
       "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-24",
+      "publishAt": "2027-02-26",
       "url": "/blog/schengen-visa-sticker-security-features-informational",
       "week": 10
     },
@@ -665,7 +664,7 @@
       "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-22",
+      "publishAt": "2027-02-24",
       "url": "/blog/schengen-visa-sticker-security-features-commercial",
       "week": 10
     },
@@ -688,7 +687,7 @@
       "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-02-26",
+      "publishAt": "2027-03-01",
       "url": "/blog/schengen-visa-sticker-security-features-comparison",
       "week": 10
     },
@@ -711,7 +710,7 @@
       "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
       "priority": 7,
       "status": "scheduled",
-      "publishAt": "2027-03-10",
+      "publishAt": "2027-03-12",
       "url": "/blog/swiss-pass-22-fedpol-biometric-design-informational",
       "week": 12
     },
@@ -734,7 +733,7 @@
       "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
       "priority": 7,
       "status": "scheduled",
-      "publishAt": "2027-03-08",
+      "publishAt": "2027-03-10",
       "url": "/blog/swiss-pass-22-fedpol-biometric-design-commercial",
       "week": 12
     },
@@ -757,7 +756,7 @@
       "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
       "priority": 7,
       "status": "scheduled",
-      "publishAt": "2027-03-12",
+      "publishAt": "2027-03-15",
       "url": "/blog/swiss-pass-22-fedpol-biometric-design-comparison",
       "week": 12
     },
@@ -780,7 +779,7 @@
       "targetPage": "/wholesale",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-03-03",
+      "publishAt": "2027-03-05",
       "url": "/blog/proforma-invoice-for-institutional-document-procurement-informational",
       "week": 11
     },
@@ -803,7 +802,7 @@
       "targetPage": "/wholesale",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-03-01",
+      "publishAt": "2027-03-03",
       "url": "/blog/proforma-invoice-for-institutional-document-procurement-commercial",
       "week": 11
     },
@@ -826,7 +825,7 @@
       "targetPage": "/wholesale",
       "priority": 8,
       "status": "scheduled",
-      "publishAt": "2027-03-05",
+      "publishAt": "2027-03-08",
       "url": "/blog/proforma-invoice-for-institutional-document-procurement-comparison",
       "week": 11
     }

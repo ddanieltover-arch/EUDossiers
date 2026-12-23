@@ -13,6 +13,13 @@
       "generator": "eudossier-svg-template-fallback",
       "aiGenerated": false,
       "createdAt": "2026-12-21T16:25:05.949Z"
+    },
+    {
+      "slug": "france-national-id-card-verification-informational",
+      "path": "/blog/france-national-id-card-verification-informational-featured.svg",
+      "generator": "eudossier-svg-template-fallback",
+      "aiGenerated": false,
+      "createdAt": "2026-12-23T15:37:43.781Z"
     }
   ]
 }

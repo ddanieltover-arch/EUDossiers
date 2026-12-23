@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-21T16:25:05.941Z",
+  "generatedAt": "2026-12-23T15:37:43.780Z",
   "timezone": "Europe/Berlin",
   "postsPerWeek": 3,
   "refreshCandidates": [],
   "entries": [
     {
       "week": 1,
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "topicId": "top-600db8e1",
       "topic": "Institutional Procurement & Specifications: France National Id Card Verification",
       "primaryKeyword": "france national id card verification",
@@ -22,7 +22,7 @@
     },
     {
       "week": 1,
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "topicId": "top-f2a2f7d7",
       "topic": "Complete Technical Guide to France National Id Card Verification",
       "primaryKeyword": "france national id card verification",
@@ -38,7 +38,7 @@
     },
     {
       "week": 1,
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "topicId": "top-af84bfd9",
       "topic": "France National Id Card Verification: Standards Comparison & Key FAQs",
       "primaryKeyword": "france national id card verification",
@@ -54,7 +54,7 @@
     },
     {
       "week": 2,
-      "date": "2026-12-28",
+      "date": "2026-12-30",
       "topicId": "top-a6166a5f",
       "topic": "Institutional Procurement & Specifications: Icao 9303 Biometric Passport Standards",
       "primaryKeyword": "icao 9303 biometric passport standards",
@@ -70,7 +70,7 @@
     },
     {
       "week": 2,
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "topicId": "top-89faf268",
       "topic": "Complete Technical Guide to Icao 9303 Biometric Passport Standards",
       "primaryKeyword": "icao 9303 biometric passport standards",
@@ -86,7 +86,7 @@
     },
     {
       "week": 2,
-      "date": "2027-01-01",
+      "date": "2027-01-04",
       "topicId": "top-338f8514",
       "topic": "Icao 9303 Biometric Passport Standards: Standards Comparison & Key FAQs",
       "primaryKeyword": "icao 9303 biometric passport standards",
@@ -102,7 +102,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-04",
+      "date": "2027-01-06",
       "topicId": "top-f2185504",
       "topic": "Institutional Procurement & Specifications: German Electronic Residence Permit Eat",
       "primaryKeyword": "german electronic residence permit eat",
@@ -118,7 +118,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-06",
+      "date": "2027-01-08",
       "topicId": "top-60418ec7",
       "topic": "Complete Technical Guide to German Electronic Residence Permit Eat",
       "primaryKeyword": "german electronic residence permit eat",
@@ -134,7 +134,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-08",
+      "date": "2027-01-11",
       "topicId": "top-65619899",
       "topic": "German Electronic Residence Permit Eat: Standards Comparison & Key FAQs",
       "primaryKeyword": "german electronic residence permit eat",
@@ -150,7 +150,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-11",
+      "date": "2027-01-13",
       "topicId": "top-ce4d68b2",
       "topic": "Institutional Procurement & Specifications: Spanish Dni Electronico 4.0 Features",
       "primaryKeyword": "spanish dni electronico 4.0 features",
@@ -166,7 +166,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-13",
+      "date": "2027-01-15",
       "topicId": "top-160a82ae",
       "topic": "Complete Technical Guide to Spanish Dni Electronico 4.0 Features",
       "primaryKeyword": "spanish dni electronico 4.0 features",
@@ -182,7 +182,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-15",
+      "date": "2027-01-18",
       "topicId": "top-41a3ae7e",
       "topic": "Spanish Dni Electronico 4.0 Features: Standards Comparison & Key FAQs",
       "primaryKeyword": "spanish dni electronico 4.0 features",
@@ -198,7 +198,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-18",
+      "date": "2027-01-20",
       "topicId": "top-59f5a92f",
       "topic": "Institutional Procurement & Specifications: Italian Cie 3.0 Nfc Inspection",
       "primaryKeyword": "italian cie 3.0 nfc inspection",
@@ -214,7 +214,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-20",
+      "date": "2027-01-22",
       "topicId": "top-640302bc",
       "topic": "Complete Technical Guide to Italian Cie 3.0 Nfc Inspection",
       "primaryKeyword": "italian cie 3.0 nfc inspection",
@@ -230,7 +230,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-22",
+      "date": "2027-01-25",
       "topicId": "top-e8b06bf6",
       "topic": "Italian Cie 3.0 Nfc Inspection: Standards Comparison & Key FAQs",
       "primaryKeyword": "italian cie 3.0 nfc inspection",
@@ -246,7 +246,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-25",
+      "date": "2027-01-27",
       "topicId": "top-1fa2084a",
       "topic": "Institutional Procurement & Specifications: Wholesale Document Specimens For Compliance Training",
       "primaryKeyword": "wholesale document specimens for compliance training",
@@ -262,7 +262,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-27",
+      "date": "2027-01-29",
       "topicId": "top-0895c6b2",
       "topic": "Complete Technical Guide to Wholesale Document Specimens For Compliance Training",
       "primaryKeyword": "wholesale document specimens for compliance training",
@@ -278,7 +278,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-29",
+      "date": "2027-02-01",
       "topicId": "top-5ea65b11",
       "topic": "Wholesale Document Specimens For Compliance Training: Standards Comparison & Key FAQs",
       "primaryKeyword": "wholesale document specimens for compliance training",
@@ -294,7 +294,7 @@
     },
     {
       "week": 7,
-      "date": "2027-02-01",
+      "date": "2027-02-03",
       "topicId": "top-9cbe8bb2",
       "topic": "Institutional Procurement & Specifications: Eu Regulation 2019 1157 Id Card Security",
       "primaryKeyword": "eu regulation 2019 1157 id card security",
@@ -310,7 +310,7 @@
     },
     {
       "week": 7,
-      "date": "2027-02-03",
+      "date": "2027-02-05",
       "topicId": "top-12c5b422",
       "topic": "Complete Technical Guide to Eu Regulation 2019 1157 Id Card Security",
       "primaryKeyword": "eu regulation 2019 1157 id card security",
@@ -326,7 +326,7 @@
     },
     {
       "week": 7,
-      "date": "2027-02-05",
+      "date": "2027-02-08",
       "topicId": "top-b772eca4",
       "topic": "Eu Regulation 2019 1157 Id Card Security: Standards Comparison & Key FAQs",
       "primaryKeyword": "eu regulation 2019 1157 id card security",
@@ -342,7 +342,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-08",
+      "date": "2027-02-10",
       "topicId": "top-ac0e130a",
       "topic": "Institutional Procurement & Specifications: Prado Document Verification Database Guide",
       "primaryKeyword": "prado document verification database guide",
@@ -358,7 +358,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-10",
+      "date": "2027-02-12",
       "topicId": "top-4c3e52bf",
       "topic": "Complete Technical Guide to Prado Document Verification Database Guide",
       "primaryKeyword": "prado document verification database guide",
@@ -374,7 +374,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-12",
+      "date": "2027-02-15",
       "topicId": "top-ae7e0e99",
       "topic": "Prado Document Verification Database Guide: Standards Comparison & Key FAQs",
       "primaryKeyword": "prado document verification database guide",
@@ -390,7 +390,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-15",
+      "date": "2027-02-17",
       "topicId": "top-8db05306",
       "topic": "Institutional Procurement & Specifications: Eu Driving Licence Directive 2006 126 Ec",
       "primaryKeyword": "eu driving licence directive 2006 126 ec",
@@ -406,7 +406,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-17",
+      "date": "2027-02-19",
       "topicId": "top-f7de3452",
       "topic": "Complete Technical Guide to Eu Driving Licence Directive 2006 126 Ec",
       "primaryKeyword": "eu driving licence directive 2006 126 ec",
@@ -422,7 +422,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-19",
+      "date": "2027-02-22",
       "topicId": "top-b1d9d4dd",
       "topic": "Eu Driving Licence Directive 2006 126 Ec: Standards Comparison & Key FAQs",
       "primaryKeyword": "eu driving licence directive 2006 126 ec",
@@ -438,7 +438,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-22",
+      "date": "2027-02-24",
       "topicId": "top-85c11a82",
       "topic": "Institutional Procurement & Specifications: Schengen Visa Sticker Security Features",
       "primaryKeyword": "schengen visa sticker security features",
@@ -454,7 +454,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-24",
+      "date": "2027-02-26",
       "topicId": "top-62c4f0f8",
       "topic": "Complete Technical Guide to Schengen Visa Sticker Security Features",
       "primaryKeyword": "schengen visa sticker security features",
@@ -470,7 +470,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-26",
+      "date": "2027-03-01",
       "topicId": "top-60a0edf7",
       "topic": "Schengen Visa Sticker Security Features: Standards Comparison & Key FAQs",
       "primaryKeyword": "schengen visa sticker security features",
@@ -486,7 +486,7 @@
     },
     {
       "week": 11,
-      "date": "2027-03-01",
+      "date": "2027-03-03",
       "topicId": "top-d6f48f44",
       "topic": "Institutional Procurement & Specifications: Proforma Invoice For Institutional Document Procurement",
       "primaryKeyword": "proforma invoice for institutional document procurement",
@@ -502,7 +502,7 @@
     },
     {
       "week": 11,
-      "date": "2027-03-03",
+      "date": "2027-03-05",
       "topicId": "top-341641e0",
       "topic": "Complete Technical Guide to Proforma Invoice For Institutional Document Procurement",
       "primaryKeyword": "proforma invoice for institutional document procurement",
@@ -518,7 +518,7 @@
     },
     {
       "week": 11,
-      "date": "2027-03-05",
+      "date": "2027-03-08",
       "topicId": "top-4fdf946f",
       "topic": "Proforma Invoice For Institutional Document Procurement: Standards Comparison & Key FAQs",
       "primaryKeyword": "proforma invoice for institutional document procurement",
@@ -534,7 +534,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-08",
+      "date": "2027-03-10",
       "topicId": "top-141f7290",
       "topic": "Institutional Procurement & Specifications: Swiss Pass 22 Fedpol Biometric Design",
       "primaryKeyword": "swiss pass 22 fedpol biometric design",
@@ -550,7 +550,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-10",
+      "date": "2027-03-12",
       "topicId": "top-15bf90d0",
       "topic": "Complete Technical Guide to Swiss Pass 22 Fedpol Biometric Design",
       "primaryKeyword": "swiss pass 22 fedpol biometric design",
@@ -566,7 +566,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-12",
+      "date": "2027-03-15",
       "topicId": "top-c0640d33",
       "topic": "Swiss Pass 22 Fedpol Biometric Design: Standards Comparison & Key FAQs",
       "primaryKeyword": "swiss pass 22 fedpol biometric design",

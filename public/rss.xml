@@ -6,6 +6,13 @@
     <description>Technical analyses and European regulatory guides on biometric travel documents and national ID verification.</description>
     <language>en</language>
     <item>
+      <title><![CDATA[Complete Technical Guide to France National Id Card Verification]]></title>
+      <link>https://eudossier.eu/blog/france-national-id-card-verification-informational</link>
+      <guid>https://eudossier.eu/blog/france-national-id-card-verification-informational</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Technical regulatory guide covering france national id card verification, EU verification standards, and institutional compliance specifications.]]></description>
+    </item>
+    <item>
       <title><![CDATA[Passeport français : première demande et renouvellement depuis l’étranger]]></title>
       <link>https://eudossier.eu/blog/demande-passeport-francais-etranger-pre-demande-2026</link>
       <guid>https://eudossier.eu/blog/demande-passeport-francais-etranger-pre-demande-2026</guid>
@@ -207,13 +214,6 @@
       <guid>https://eudossier.eu/blog/biometric-passports-icao-9303-security</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
       <description><![CDATA[A comprehensive comparative analysis of modern biometric e-passports, examining contactless cryptographic chips, Basic Access Control (BAC), and Switzerland’s Pass 22 Fedpol standards.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[How French National ID Cards (CNIe) Are Verified in ANTS & PRADO]]></title>
-      <link>https://eudossier.eu/blog/france-national-id-card-verification-guide</link>
-      <guid>https://eudossier.eu/blog/france-national-id-card-verification-guide</guid>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[An authoritative technical guide explaining the security architecture, dual microchip structure, and official database validation mechanisms of the electronic French identity card (Carte Nationale d'Identité - CNIe).]]></description>
     </item>
   </channel>
 </rss>
