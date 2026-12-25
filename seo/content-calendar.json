@@ -1,12 +1,28 @@
 {
-  "generatedAt": "2026-12-23T15:37:43.780Z",
+  "generatedAt": "2026-12-25T15:33:53.797Z",
   "timezone": "Europe/Berlin",
   "postsPerWeek": 3,
   "refreshCandidates": [],
   "entries": [
     {
       "week": 1,
-      "date": "2026-12-23",
+      "date": "2026-12-25",
+      "topicId": "top-f2a2f7d7",
+      "topic": "Complete Technical Guide to France National Id Card Verification",
+      "primaryKeyword": "france national id card verification",
+      "contentType": "How-To & Technical Explainer",
+      "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
+      "status": "published",
+      "url": "/blog/france-national-id-card-verification-informational",
+      "promotionChecklist": [
+        "Share on LinkedIn / X with UTM",
+        "Include in weekly WhatsApp broadcast",
+        "Verify internal link to /catalogue/registered-french-id-card-carte-nationale-didentite-cnie"
+      ]
+    },
+    {
+      "week": 1,
+      "date": "2026-12-25",
       "topicId": "top-600db8e1",
       "topic": "Institutional Procurement & Specifications: France National Id Card Verification",
       "primaryKeyword": "france national id card verification",
@@ -22,23 +38,23 @@
     },
     {
       "week": 1,
-      "date": "2026-12-25",
-      "topicId": "top-f2a2f7d7",
-      "topic": "Complete Technical Guide to France National Id Card Verification",
-      "primaryKeyword": "france national id card verification",
+      "date": "2026-12-28",
+      "topicId": "top-89faf268",
+      "topic": "Complete Technical Guide to Icao 9303 Biometric Passport Standards",
+      "primaryKeyword": "icao 9303 biometric passport standards",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/registered-french-id-card-carte-nationale-didentite-cnie",
+      "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
       "status": "scheduled",
-      "url": "/blog/france-national-id-card-verification-informational",
+      "url": "/blog/icao-9303-biometric-passport-standards-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/registered-french-id-card-carte-nationale-didentite-cnie"
+        "Verify internal link to /catalogue/authentic-biometric-eu-passport-full-citizen-registration"
       ]
     },
     {
       "week": 1,
-      "date": "2026-12-28",
+      "date": "2026-12-30",
       "topicId": "top-af84bfd9",
       "topic": "France National Id Card Verification: Standards Comparison & Key FAQs",
       "primaryKeyword": "france national id card verification",
@@ -54,7 +70,7 @@
     },
     {
       "week": 2,
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "topicId": "top-a6166a5f",
       "topic": "Institutional Procurement & Specifications: Icao 9303 Biometric Passport Standards",
       "primaryKeyword": "icao 9303 biometric passport standards",
@@ -70,23 +86,23 @@
     },
     {
       "week": 2,
-      "date": "2027-01-01",
-      "topicId": "top-89faf268",
-      "topic": "Complete Technical Guide to Icao 9303 Biometric Passport Standards",
-      "primaryKeyword": "icao 9303 biometric passport standards",
+      "date": "2027-01-04",
+      "topicId": "top-60418ec7",
+      "topic": "Complete Technical Guide to German Electronic Residence Permit Eat",
+      "primaryKeyword": "german electronic residence permit eat",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/authentic-biometric-eu-passport-full-citizen-registration",
+      "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
       "status": "scheduled",
-      "url": "/blog/icao-9303-biometric-passport-standards-informational",
+      "url": "/blog/german-electronic-residence-permit-eat-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/authentic-biometric-eu-passport-full-citizen-registration"
+        "Verify internal link to /catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat"
       ]
     },
     {
       "week": 2,
-      "date": "2027-01-04",
+      "date": "2027-01-06",
       "topicId": "top-338f8514",
       "topic": "Icao 9303 Biometric Passport Standards: Standards Comparison & Key FAQs",
       "primaryKeyword": "icao 9303 biometric passport standards",
@@ -102,7 +118,7 @@
     },
     {
       "week": 3,
-      "date": "2027-01-06",
+      "date": "2027-01-08",
       "topicId": "top-f2185504",
       "topic": "Institutional Procurement & Specifications: German Electronic Residence Permit Eat",
       "primaryKeyword": "german electronic residence permit eat",
@@ -118,23 +134,23 @@
     },
     {
       "week": 3,
-      "date": "2027-01-08",
-      "topicId": "top-60418ec7",
-      "topic": "Complete Technical Guide to German Electronic Residence Permit Eat",
-      "primaryKeyword": "german electronic residence permit eat",
+      "date": "2027-01-11",
+      "topicId": "top-160a82ae",
+      "topic": "Complete Technical Guide to Spanish Dni Electronico 4.0 Features",
+      "primaryKeyword": "spanish dni electronico 4.0 features",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat",
+      "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
       "status": "scheduled",
-      "url": "/blog/german-electronic-residence-permit-eat-informational",
+      "url": "/blog/spanish-dni-electronico-4-0-features-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/german-eu-residence-permit-elektronischer-aufenthaltstitel-eat"
+        "Verify internal link to /catalogue/registered-spanish-id-card-dni-electronico-4-0"
       ]
     },
     {
       "week": 3,
-      "date": "2027-01-11",
+      "date": "2027-01-13",
       "topicId": "top-65619899",
       "topic": "German Electronic Residence Permit Eat: Standards Comparison & Key FAQs",
       "primaryKeyword": "german electronic residence permit eat",
@@ -150,7 +166,7 @@
     },
     {
       "week": 4,
-      "date": "2027-01-13",
+      "date": "2027-01-15",
       "topicId": "top-ce4d68b2",
       "topic": "Institutional Procurement & Specifications: Spanish Dni Electronico 4.0 Features",
       "primaryKeyword": "spanish dni electronico 4.0 features",
@@ -166,23 +182,23 @@
     },
     {
       "week": 4,
-      "date": "2027-01-15",
-      "topicId": "top-160a82ae",
-      "topic": "Complete Technical Guide to Spanish Dni Electronico 4.0 Features",
-      "primaryKeyword": "spanish dni electronico 4.0 features",
+      "date": "2027-01-18",
+      "topicId": "top-640302bc",
+      "topic": "Complete Technical Guide to Italian Cie 3.0 Nfc Inspection",
+      "primaryKeyword": "italian cie 3.0 nfc inspection",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/registered-spanish-id-card-dni-electronico-4-0",
+      "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
       "status": "scheduled",
-      "url": "/blog/spanish-dni-electronico-4-0-features-informational",
+      "url": "/blog/italian-cie-3-0-nfc-inspection-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/registered-spanish-id-card-dni-electronico-4-0"
+        "Verify internal link to /catalogue/italian-electronic-id-card-carta-didentita-cie"
       ]
     },
     {
       "week": 4,
-      "date": "2027-01-18",
+      "date": "2027-01-20",
       "topicId": "top-41a3ae7e",
       "topic": "Spanish Dni Electronico 4.0 Features: Standards Comparison & Key FAQs",
       "primaryKeyword": "spanish dni electronico 4.0 features",
@@ -198,7 +214,7 @@
     },
     {
       "week": 5,
-      "date": "2027-01-20",
+      "date": "2027-01-22",
       "topicId": "top-59f5a92f",
       "topic": "Institutional Procurement & Specifications: Italian Cie 3.0 Nfc Inspection",
       "primaryKeyword": "italian cie 3.0 nfc inspection",
@@ -214,23 +230,23 @@
     },
     {
       "week": 5,
-      "date": "2027-01-22",
-      "topicId": "top-640302bc",
-      "topic": "Complete Technical Guide to Italian Cie 3.0 Nfc Inspection",
-      "primaryKeyword": "italian cie 3.0 nfc inspection",
+      "date": "2027-01-25",
+      "topicId": "top-0895c6b2",
+      "topic": "Complete Technical Guide to Wholesale Document Specimens For Compliance Training",
+      "primaryKeyword": "wholesale document specimens for compliance training",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/italian-electronic-id-card-carta-didentita-cie",
+      "targetPage": "/wholesale",
       "status": "scheduled",
-      "url": "/blog/italian-cie-3-0-nfc-inspection-informational",
+      "url": "/blog/wholesale-document-specimens-for-compliance-training-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/italian-electronic-id-card-carta-didentita-cie"
+        "Verify internal link to /wholesale"
       ]
     },
     {
       "week": 5,
-      "date": "2027-01-25",
+      "date": "2027-01-27",
       "topicId": "top-e8b06bf6",
       "topic": "Italian Cie 3.0 Nfc Inspection: Standards Comparison & Key FAQs",
       "primaryKeyword": "italian cie 3.0 nfc inspection",
@@ -246,7 +262,7 @@
     },
     {
       "week": 6,
-      "date": "2027-01-27",
+      "date": "2027-01-29",
       "topicId": "top-1fa2084a",
       "topic": "Institutional Procurement & Specifications: Wholesale Document Specimens For Compliance Training",
       "primaryKeyword": "wholesale document specimens for compliance training",
@@ -262,23 +278,23 @@
     },
     {
       "week": 6,
-      "date": "2027-01-29",
-      "topicId": "top-0895c6b2",
-      "topic": "Complete Technical Guide to Wholesale Document Specimens For Compliance Training",
-      "primaryKeyword": "wholesale document specimens for compliance training",
+      "date": "2027-02-01",
+      "topicId": "top-12c5b422",
+      "topic": "Complete Technical Guide to Eu Regulation 2019 1157 Id Card Security",
+      "primaryKeyword": "eu regulation 2019 1157 id card security",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/wholesale",
+      "targetPage": "/blog",
       "status": "scheduled",
-      "url": "/blog/wholesale-document-specimens-for-compliance-training-informational",
+      "url": "/blog/eu-regulation-2019-1157-id-card-security-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /wholesale"
+        "Verify internal link to /blog"
       ]
     },
     {
       "week": 6,
-      "date": "2027-02-01",
+      "date": "2027-02-03",
       "topicId": "top-5ea65b11",
       "topic": "Wholesale Document Specimens For Compliance Training: Standards Comparison & Key FAQs",
       "primaryKeyword": "wholesale document specimens for compliance training",
@@ -294,7 +310,7 @@
     },
     {
       "week": 7,
-      "date": "2027-02-03",
+      "date": "2027-02-05",
       "topicId": "top-9cbe8bb2",
       "topic": "Institutional Procurement & Specifications: Eu Regulation 2019 1157 Id Card Security",
       "primaryKeyword": "eu regulation 2019 1157 id card security",
@@ -310,23 +326,23 @@
     },
     {
       "week": 7,
-      "date": "2027-02-05",
-      "topicId": "top-12c5b422",
-      "topic": "Complete Technical Guide to Eu Regulation 2019 1157 Id Card Security",
-      "primaryKeyword": "eu regulation 2019 1157 id card security",
+      "date": "2027-02-08",
+      "topicId": "top-4c3e52bf",
+      "topic": "Complete Technical Guide to Prado Document Verification Database Guide",
+      "primaryKeyword": "prado document verification database guide",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/blog",
+      "targetPage": "/catalogue",
       "status": "scheduled",
-      "url": "/blog/eu-regulation-2019-1157-id-card-security-informational",
+      "url": "/blog/prado-document-verification-database-guide-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /blog"
+        "Verify internal link to /catalogue"
       ]
     },
     {
       "week": 7,
-      "date": "2027-02-08",
+      "date": "2027-02-10",
       "topicId": "top-b772eca4",
       "topic": "Eu Regulation 2019 1157 Id Card Security: Standards Comparison & Key FAQs",
       "primaryKeyword": "eu regulation 2019 1157 id card security",
@@ -342,7 +358,7 @@
     },
     {
       "week": 8,
-      "date": "2027-02-10",
+      "date": "2027-02-12",
       "topicId": "top-ac0e130a",
       "topic": "Institutional Procurement & Specifications: Prado Document Verification Database Guide",
       "primaryKeyword": "prado document verification database guide",
@@ -358,23 +374,23 @@
     },
     {
       "week": 8,
-      "date": "2027-02-12",
-      "topicId": "top-4c3e52bf",
-      "topic": "Complete Technical Guide to Prado Document Verification Database Guide",
-      "primaryKeyword": "prado document verification database guide",
+      "date": "2027-02-15",
+      "topicId": "top-f7de3452",
+      "topic": "Complete Technical Guide to Eu Driving Licence Directive 2006 126 Ec",
+      "primaryKeyword": "eu driving licence directive 2006 126 ec",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue",
+      "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
       "status": "scheduled",
-      "url": "/blog/prado-document-verification-database-guide-informational",
+      "url": "/blog/eu-driving-licence-directive-2006-126-ec-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue"
+        "Verify internal link to /catalogue/registered-german-drivers-license-eu-fuhrerschein"
       ]
     },
     {
       "week": 8,
-      "date": "2027-02-15",
+      "date": "2027-02-17",
       "topicId": "top-ae7e0e99",
       "topic": "Prado Document Verification Database Guide: Standards Comparison & Key FAQs",
       "primaryKeyword": "prado document verification database guide",
@@ -390,7 +406,7 @@
     },
     {
       "week": 9,
-      "date": "2027-02-17",
+      "date": "2027-02-19",
       "topicId": "top-8db05306",
       "topic": "Institutional Procurement & Specifications: Eu Driving Licence Directive 2006 126 Ec",
       "primaryKeyword": "eu driving licence directive 2006 126 ec",
@@ -406,23 +422,23 @@
     },
     {
       "week": 9,
-      "date": "2027-02-19",
-      "topicId": "top-f7de3452",
-      "topic": "Complete Technical Guide to Eu Driving Licence Directive 2006 126 Ec",
-      "primaryKeyword": "eu driving licence directive 2006 126 ec",
+      "date": "2027-02-22",
+      "topicId": "top-62c4f0f8",
+      "topic": "Complete Technical Guide to Schengen Visa Sticker Security Features",
+      "primaryKeyword": "schengen visa sticker security features",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/registered-german-drivers-license-eu-fuhrerschein",
+      "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
       "status": "scheduled",
-      "url": "/blog/eu-driving-licence-directive-2006-126-ec-informational",
+      "url": "/blog/schengen-visa-sticker-security-features-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/registered-german-drivers-license-eu-fuhrerschein"
+        "Verify internal link to /catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa"
       ]
     },
     {
       "week": 9,
-      "date": "2027-02-22",
+      "date": "2027-02-24",
       "topicId": "top-b1d9d4dd",
       "topic": "Eu Driving Licence Directive 2006 126 Ec: Standards Comparison & Key FAQs",
       "primaryKeyword": "eu driving licence directive 2006 126 ec",
@@ -438,7 +454,7 @@
     },
     {
       "week": 10,
-      "date": "2027-02-24",
+      "date": "2027-02-26",
       "topicId": "top-85c11a82",
       "topic": "Institutional Procurement & Specifications: Schengen Visa Sticker Security Features",
       "primaryKeyword": "schengen visa sticker security features",
@@ -454,23 +470,23 @@
     },
     {
       "week": 10,
-      "date": "2027-02-26",
-      "topicId": "top-62c4f0f8",
-      "topic": "Complete Technical Guide to Schengen Visa Sticker Security Features",
-      "primaryKeyword": "schengen visa sticker security features",
+      "date": "2027-03-01",
+      "topicId": "top-341641e0",
+      "topic": "Complete Technical Guide to Proforma Invoice For Institutional Document Procurement",
+      "primaryKeyword": "proforma invoice for institutional document procurement",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa",
+      "targetPage": "/wholesale",
       "status": "scheduled",
-      "url": "/blog/schengen-visa-sticker-security-features-informational",
+      "url": "/blog/proforma-invoice-for-institutional-document-procurement-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/multi-entry-schengen-eu-visa-processing-1-5-year-visa"
+        "Verify internal link to /wholesale"
       ]
     },
     {
       "week": 10,
-      "date": "2027-03-01",
+      "date": "2027-03-03",
       "topicId": "top-60a0edf7",
       "topic": "Schengen Visa Sticker Security Features: Standards Comparison & Key FAQs",
       "primaryKeyword": "schengen visa sticker security features",
@@ -486,7 +502,7 @@
     },
     {
       "week": 11,
-      "date": "2027-03-03",
+      "date": "2027-03-05",
       "topicId": "top-d6f48f44",
       "topic": "Institutional Procurement & Specifications: Proforma Invoice For Institutional Document Procurement",
       "primaryKeyword": "proforma invoice for institutional document procurement",
@@ -502,23 +518,23 @@
     },
     {
       "week": 11,
-      "date": "2027-03-05",
-      "topicId": "top-341641e0",
-      "topic": "Complete Technical Guide to Proforma Invoice For Institutional Document Procurement",
-      "primaryKeyword": "proforma invoice for institutional document procurement",
+      "date": "2027-03-08",
+      "topicId": "top-15bf90d0",
+      "topic": "Complete Technical Guide to Swiss Pass 22 Fedpol Biometric Design",
+      "primaryKeyword": "swiss pass 22 fedpol biometric design",
       "contentType": "How-To & Technical Explainer",
-      "targetPage": "/wholesale",
+      "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
       "status": "scheduled",
-      "url": "/blog/proforma-invoice-for-institutional-document-procurement-informational",
+      "url": "/blog/swiss-pass-22-fedpol-biometric-design-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /wholesale"
+        "Verify internal link to /catalogue/registered-swiss-biometric-passport-schweizer-pass-22"
       ]
     },
     {
       "week": 11,
-      "date": "2027-03-08",
+      "date": "2027-03-10",
       "topicId": "top-4fdf946f",
       "topic": "Proforma Invoice For Institutional Document Procurement: Standards Comparison & Key FAQs",
       "primaryKeyword": "proforma invoice for institutional document procurement",
@@ -534,7 +550,7 @@
     },
     {
       "week": 12,
-      "date": "2027-03-10",
+      "date": "2027-03-12",
       "topicId": "top-141f7290",
       "topic": "Institutional Procurement & Specifications: Swiss Pass 22 Fedpol Biometric Design",
       "primaryKeyword": "swiss pass 22 fedpol biometric design",
@@ -542,22 +558,6 @@
       "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
       "status": "scheduled",
       "url": "/blog/swiss-pass-22-fedpol-biometric-design-commercial",
-      "promotionChecklist": [
-        "Share on LinkedIn / X with UTM",
-        "Include in weekly WhatsApp broadcast",
-        "Verify internal link to /catalogue/registered-swiss-biometric-passport-schweizer-pass-22"
-      ]
-    },
-    {
-      "week": 12,
-      "date": "2027-03-12",
-      "topicId": "top-15bf90d0",
-      "topic": "Complete Technical Guide to Swiss Pass 22 Fedpol Biometric Design",
-      "primaryKeyword": "swiss pass 22 fedpol biometric design",
-      "contentType": "How-To & Technical Explainer",
-      "targetPage": "/catalogue/registered-swiss-biometric-passport-schweizer-pass-22",
-      "status": "scheduled",
-      "url": "/blog/swiss-pass-22-fedpol-biometric-design-informational",
       "promotionChecklist": [
         "Share on LinkedIn / X with UTM",
         "Include in weekly WhatsApp broadcast",
